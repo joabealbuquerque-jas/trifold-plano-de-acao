@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIFOLD — Planos de Ação</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M29.7858 5.54388C30.1231 5.6553 30.0428 6.15243 29.6874 6.15243H18.3199C18.1802 6.15243 18.0574 6.24483 18.019 6.37885L13.2521 23.0238C13.1524 23.3719 12.6383 23.3001 12.6383 22.9381V10.6498C12.6383 10.5114 12.5469 10.3895 12.4139 10.3504L0.224655 6.76404C-0.1219 6.66208 -0.0481407 6.15243 0.31317 6.15243H12.3254C12.4982 6.15243 12.6383 6.01266 12.6383 5.84024V0.31242C12.6383 0.099605 12.847 -0.0508299 13.0496 0.0160565L29.7858 5.54388Z' fill='%23F27A5E'/%3E%3C/svg%3E">
+<style>
+:root {
+  --black: #000000;
+  --dark: #0a0a0a;
+  --dark-light: #141414;
+  --gray-900: #1a1a1a;
+  --gray-800: #2E2E2E;
+  --gray-700: #3a3a3a;
+  --gray-600: #555555;
+  --gray-500: #777777;
+  --gray-400: #999999;
+  --gray-300: #bbbbbb;
+  --gray-200: #dddddd;
+  --white: #ffffff;
+  --orange: #F27A5E;
+  --orange-light: #F58E76;
+  --orange-dark: #D9654A;
+  --orange-muted: rgba(242, 122, 94, 0.15);
+  --radius: 4px;
+  --radius-lg: 8px;
+  --font: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.header {
+  background: var(--black);
+  border-bottom: 1px solid var(--gray-800);
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  min-width: 120px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo-svg {
+  height: 28px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-400);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--white);
+}
+
+.nav-link.active {
+  color: var(--white);
+  border-bottom-color: var(--orange);
+}
+
+.btn-contact {
+  background: var(--orange);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 72px);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  background: var(--dark);
+  border-right: 1px solid var(--gray-800);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-section {
+  margin-bottom: 32px;
+}
+
+.sidebar-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray-600);
+  font-weight: 600;
+  padding: 0 16px;
+  margin-bottom: 12px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--gray-400);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sidebar-link:hover {
+  background: var(--gray-900);
+  color: var(--white);
+}
+
+.sidebar-link.active {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.sidebar-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.7;
+}
+
+.sidebar-badge {
+  margin-left: auto;
+  background: var(--gray-800);
+  color: var(--gray-300);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.sidebar-link.active .sidebar-badge {
+  background: rgba(0,0,0,0.2);
+  color: var(--black);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  padding: 48px;
+  overflow-y: auto;
+  max-height: calc(100vh - 72px);
+}
+
+.page-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--orange);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  color: var(--gray-500);
+  font-size: 18px;
+  font-weight: 400;
+  max-width: 600px;
+}
+
+/* STATS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+.stat-card {
+  background: var(--dark);
+  border: 1px solid var(--gray-800);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--gray-700);
+  transform: translateY(-4px);
+}
+
+.stat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.stat-value {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.stat-accent {
+  color: var(--orange);
+}
+
+.stat-change {
+  font-size: 14px;
+  margin-top: 16px;
+  color: var(--gray-400);
+}
+
+.stat-change .positive { color: var(--orange); }
+.stat-change .negative { color: #ff6b6b; }
+
+/* SECTION */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.btn-primary:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--gray-700);
+}
+
+.btn-ghost:hover {
+  border-color: var(--white);
+  background: var(--gray-900);
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 12px;
+}
+
+/* CARDS */
+.card {
+  background: var(--dark);
+  border: 1px solid var(--gray-800);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--gray-800);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.card-body {
+  padding: 32px;
+}
+
+/* TABLE */
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray-500);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gray-800);
+}
+
+td {
+  padding: 20px;
+  border-bottom: 1px solid var(--gray-800);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+tr:hover td {
+  background: var(--dark-light);
+}
+
+/* BADGE */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-success { background: var(--orange-muted); color: var(--orange); }
+.badge-warning { background: rgba(255, 183, 77, 0.15); color: #FFB74D; }
+.badge-danger { background: rgba(255, 107, 107, 0.15); color: #ff6b6b; }
+.badge-info { background: rgba(79, 172, 254, 0.15); color: #4FACFE; }
+.badge-neutral { background: var(--gray-900); color: var(--gray-400); }
+
+.badge-priority-alta { background: rgba(255, 107, 107, 0.15); color: #ff6b6b; }
+.badge-priority-media { background: var(--orange-muted); color: var(--orange); }
+.badge-priority-baixa { background: rgba(79, 172, 254, 0.15); color: #4FACFE; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: var(--dark);
+  border: 1px solid var(--gray-800);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0);
+}
+
+.modal-header {
+  padding: 32px 40px;
+  border-bottom: 1px solid var(--gray-800);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-700);
+  background: transparent;
+  cursor: pointer;
+  font-size: 24px;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.modal-body {
+  padding: 40px;
+}
+
+.modal-footer {
+  padding: 24px 40px;
+  border-top: 1px solid var(--gray-800);
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  background: var(--dark-light);
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-400);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--gray-700);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-family: var(--font);
+  transition: all 0.2s ease;
+  background: var(--gray-900);
+  color: var(--white);
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-muted);
+}
+
+.form-input::placeholder, .form-textarea::placeholder {
+  color: var(--gray-600);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* KANBAN */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 500px;
+}
+
+.kanban-column {
+  background: var(--dark);
+  border: 1px solid var(--gray-800);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.kanban-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+.kanban-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kanban-count {
+  background: var(--gray-800);
+  color: var(--gray-300);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100px;
+}
+
+.kanban-card {
+  background: var(--gray-900);
+  border: 1px solid var(--gray-800);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+
+.kanban-card:hover {
+  border-color: var(--gray-600);
+  transform: translateY(-4px);
+}
+
+.kanban-card.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.kanban-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.kanban-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.kanban-card-tag {
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--orange-muted);
+  color: var(--orange);
+}
+
+.kanban-card-date {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* FILTERS */
+.filters-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 12px 40px 12px 16px;
+  border: 1px solid var(--gray-700);
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: var(--gray-900);
+  color: var(--white);
+  cursor: pointer;
+  min-width: 160px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23777' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+}
+
+.search-input {
+  padding: 12px 16px 12px 44px;
+  border: 1px solid var(--gray-700);
+  border-radius: var(--radius);
+  font-size: 14px;
+  width: 280px;
+  background: var(--gray-900);
+  color: var(--white);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.search-input::placeholder {
+  color: var(--gray-600);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  width: 16px;
+  height: 16px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--gray-800);
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 16px 24px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-500);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tab-btn:hover {
+  color: var(--white);
+}
+
+.tab-btn.active {
+  color: var(--white);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--orange);
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--gray-700);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -27px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--dark);
+}
+
+.timeline-dot.completed { background: var(--orange); }
+.timeline-dot.pending { background: var(--gray-600); }
+.timeline-dot.progress { background: #FFB74D; }
+
+.timeline-content {
+  background: var(--gray-900);
+  border: 1px solid var(--gray-800);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.timeline-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--white);
+}
+
+.timeline-desc {
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+.timeline-date {
+  font-size: 12px;
+  color: var(--gray-600);
+  margin-top: 12px;
+}
+
+/* ACTIONS CELL */
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gray-800);
+  background: var(--gray-900);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.action-btn:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.action-btn.delete:hover {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--gray-500);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 24px;
+  opacity: 0.3;
+}
+
+.empty-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.empty-text {
+  font-size: 16px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* TOAST */
+.toast-container {
+  position: fixed;
+  top: 88px;
+  right: 32px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toast {
+  background: var(--dark);
+  border: 1px solid var(--gray-700);
+  border-radius: var(--radius);
+  padding: 18px 24px;
+  border-left: 3px solid var(--orange);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: slideIn 0.3s ease-out;
+  min-width: 320px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.toast.error { border-left-color: #ff6b6b; }
+.toast.warning { border-left-color: #FFB74D; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* PROGRESS */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--gray-800);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--orange);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* UTILITY */
+.hidden { display: none !important; }
+.text-muted { color: var(--gray-500); }
+.text-small { font-size: 13px; }
+.mt-32 { margin-top: 32px; }
+.mb-32 { margin-bottom: 32px; }
+
+/* EXECUTIVE PORTFOLIO */
+.executive-hero { display:flex; justify-content:flex-end; gap:24px; align-items:center; margin-bottom:20px; }
+.dashboard-section { margin-top:24px; padding:0; border:0; }
+#page-dashboard > .stats-grid { margin-top:24px; margin-bottom:32px; }
+.dashboard-section .page-label, .dashboard-section .page-title, .dashboard-section .page-subtitle { display:none; }
+.executive-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.executive-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:24px; margin-bottom:24px; }
+.executive-grid.equal { grid-template-columns:1fr 1fr; }
+.portfolio-list { display:flex; flex-direction:column; gap:12px; }
+.portfolio-item { padding:16px; background:var(--dark-light); border:1px solid var(--gray-800); border-left:4px solid var(--gray-600); border-radius:var(--radius); cursor:pointer; transition:.2s; }
+.portfolio-item:hover { border-color:var(--orange); transform:translateY(-1px); }
+.portfolio-item.healthy { border-left-color:#67d391; }
+.portfolio-item.risk { border-left-color:#ff6b6b; }
+.portfolio-item.attention { border-left-color:#FFB74D; }
+.portfolio-top { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.portfolio-title { font-weight:700; color:var(--white); }
+.portfolio-meta { color:var(--gray-500); font-size:12px; margin-top:5px; }
+.health-pill { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; padding:4px 8px; border-radius:12px; white-space:nowrap; }
+.health-pill.healthy { color:#67d391; background:rgba(103,211,145,.12); }
+.health-pill.risk { color:#ff6b6b; background:rgba(255,107,107,.12); }
+.health-pill.attention { color:#FFB74D; background:rgba(255,183,77,.12); }
+.metric-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+.metric { background:var(--gray-900); border-radius:var(--radius); padding:12px; }
+.metric-label { color:var(--gray-600); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+.metric-value { color:var(--white); font-size:18px; font-weight:700; margin-top:4px; }
+.decision-item { padding:14px 0; border-bottom:1px solid var(--gray-800); }
+.decision-item:last-child { border-bottom:0; }
+.decision-title { font-weight:600; color:var(--white); font-size:14px; }
+.decision-meta { color:var(--gray-500); font-size:12px; margin-top:3px; }
+.chart-row { display:flex; gap:9px; align-items:flex-end; height:150px; padding:12px 0 0; border-bottom:1px solid var(--gray-700); }
+.chart-bar { flex:1; min-width:22px; background:var(--orange); border-radius:3px 3px 0 0; position:relative; transition:.2s; }
+.chart-bar:hover { background:var(--orange-light); }
+.chart-label { position:absolute; bottom:-22px; left:50%; transform:translateX(-50%); color:var(--gray-600); font-size:10px; white-space:nowrap; }
+.plan-tree { margin:12px 0 0 16px; padding-left:16px; border-left:1px solid var(--gray-700); }
+.plan-tree-item { display:flex; justify-content:space-between; gap:10px; padding:8px 0; font-size:13px; }
+.form-section { margin:24px 0 14px; padding-top:20px; border-top:1px solid var(--gray-800); color:var(--orange); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+.task-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.task-item { display:flex; gap:10px; align-items:center; padding:9px 10px; background:var(--gray-900); border-radius:var(--radius); font-size:13px; }
+.task-item.done { color:var(--gray-500); text-decoration:line-through; }
+.task-item input { accent-color:var(--orange); }
+.warning-box { padding:14px; border:1px solid rgba(255,183,77,.3); background:rgba(255,183,77,.08); color:#FFB74D; border-radius:var(--radius); font-size:13px; }
+
+/* OVERDUE, SORT, BANNERS, EXTRAS */
+.overdue-text { color:#ff6b6b !important; font-weight:700; }
+tr.row-overdue td:first-child { box-shadow: inset 3px 0 0 #ff6b6b; }
+.kanban-card.card-overdue { border-color: rgba(255,107,107,.55); }
+th.sortable { cursor:pointer; user-select:none; white-space:nowrap; }
+th.sortable:hover { color:var(--white); }
+th.sortable.sorted::after { content:' ▲'; color:var(--orange); }
+th.sortable.sorted.desc::after { content:' ▼'; }
+.banner { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 18px; margin-bottom:20px; border-radius:var(--radius); font-size:13px; border:1px solid rgba(255,183,77,.3); background:rgba(255,183,77,.08); color:#FFB74D; }
+.banner.danger { border-color:rgba(255,107,107,.35); background:rgba(255,107,107,.08); color:#ff8a8a; }
+.banner .btn { padding:8px 16px; font-size:11px; }
+.mini-progress { height:4px; background:var(--gray-800); border-radius:2px; margin-top:12px; overflow:hidden; }
+.mini-progress > div { height:100%; background:var(--orange); }
+.kanban-move { margin-top:12px; width:100%; padding:6px 8px; font-size:11px; background:var(--gray-800); color:var(--gray-300); border:1px solid var(--gray-700); border-radius:var(--radius); }
+.kanban-filters { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+.toast .toast-action { margin-left:14px; background:none; border:1px solid currentColor; color:inherit; padding:2px 10px; border-radius:4px; cursor:pointer; font-size:12px; font-weight:700; }
+.history-list { margin-top:10px; max-height:140px; overflow-y:auto; font-size:12px; color:var(--gray-500); }
+.history-list div { padding:4px 0; border-bottom:1px solid var(--gray-800); }
+.backup-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--gray-800); font-size:13px; }
+.owner-row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--gray-800); font-size:13px; }
+.owner-row:last-child { border-bottom:0; }
+.health-hint { margin-top:8px; font-size:11px; color:#FFB74D; }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .kanban-board { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1201px) and (max-width: 1500px) {
+  .kanban-board { gap: 14px; }
+  .kanban-column { padding: 14px; }
+}
+
+@media (max-width: 768px) {
+  .header { padding: 0 16px; }
+  .app-layout { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; padding: 8px 12px; gap: 6px; border-right: 0; border-bottom: 1px solid var(--gray-800); overflow-x: auto; }
+  .sidebar-section { margin-bottom: 0; display: flex; gap: 6px; }
+  .sidebar-title { display: none; }
+  .sidebar-link { white-space: nowrap; padding: 10px 14px; }
+  .main-content { max-height: none; overflow: visible; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .kanban-board { grid-template-columns: 1fr; }
+  .main-content { padding: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .search-input { width: 100%; }
+  .page-title { font-size: 32px; }
+  .executive-hero { align-items:flex-start; flex-direction:column; }
+  .executive-grid, .executive-grid.equal { grid-template-columns:1fr; }
+  .metric-row { grid-template-columns:1fr; }
+}
+
+@media print {
+  body { background:#fff; color:#111; }
+  .header, .sidebar, .executive-actions, .btn, .toast-container { display:none !important; }
+  .app-layout, .main-content { display:block; max-height:none; overflow:visible; padding:0; }
+  .card, .stat-card, .portfolio-item, .metric { background:#fff !important; color:#111 !important; border-color:#ccc !important; break-inside:avoid; }
+  .page-title, .portfolio-title, .decision-title, .metric-value { color:#111 !important; }
+  .text-muted, .portfolio-meta, .decision-meta, .metric-label { color:#555 !important; }
+}
+
+/* ==========================================================================
+   TRIFOLD × APPLE THEME
+   Brand (Manual da Marca): preto #000, cinza #2E2E2E, laranja #F27A5E,
+   Space Grotesk, cantos retos.  Craft (Apple): materiais translúcidos,
+   tipografia com tracking por tamanho, feedback imediato, movimento
+   interrompível e respeito a reduced-motion / transparency / contrast.
+   ========================================================================== */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+
+:root {
+  --font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 3px;            /* brand: cantos retos */
+  --radius-lg: 6px;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --material: rgba(8, 8, 8, 0.62);
+  --material-thick: rgba(14, 14, 14, 0.84);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* settles like a critically damped spring */
+  --focus-ring: 0 0 0 4px rgba(242, 122, 94, 0.2);
+}
+
+html { scrollbar-color: #2E2E2E transparent; scrollbar-width: thin; }
+body { font-family: var(--font); letter-spacing: 0; text-rendering: optimizeLegibility; font-variant-numeric: tabular-nums; }
+::selection { background: rgba(242, 122, 94, 0.35); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+button, select, input, textarea { font-family: inherit; }
+
+/* ---------- Materials ---------- */
+.header {
+  background: var(--material);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+.sidebar {
+  background: #050505;
+  border-right: 1px solid var(--hairline);
+}
+.card, .stat-card {
+  background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.card-header { border-bottom: 1px solid var(--hairline); padding: 20px 28px; }
+.card-body { padding: 28px; }
+.stat-card { transition: border-color 0.3s var(--ease-out), transform 0.35s var(--ease-out); }
+.stat-card:hover { border-color: var(--hairline-strong); transform: translateY(-2px); }
+
+/* Scroll edge effect instead of a hard divider under the floating header */
+.main-content {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+/* ---------- Typography: tracking and leading follow size ---------- */
+.page-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; margin-bottom: 14px; }
+.page-title { font-size: clamp(2.25rem, 4.2vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; }
+.page-subtitle { font-size: 1.0625rem; line-height: 1.45; color: var(--gray-400); letter-spacing: -0.005em; }
+.section-title, .modal-title { font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+.card-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; }
+.stat-label, th, .form-label, .sidebar-title, .kanban-card-tag { letter-spacing: 0.12em; }
+.stat-value { font-size: clamp(2.5rem, 3.4vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.empty-title { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+.kanban-card-title, .timeline-title, .decision-title { letter-spacing: -0.01em; line-height: 1.3; }
+
+/* ---------- Controls: feedback on press, not on release ---------- */
+.btn, .btn-contact {
+  text-transform: none;
+  letter-spacing: -0.005em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), filter 0.2s;
+}
+.btn-contact { padding: 10px 20px; }
+.btn-sm { padding: 8px 14px; font-size: 0.8125rem; }
+.btn-primary:hover, .btn-contact:hover { background: var(--orange-light); transform: none; }
+.btn-ghost { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hairline-strong); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.28); }
+.btn:active, .btn-contact:active, .action-btn:active, .tab-btn:active { transform: scale(0.97); transition-duration: 90ms; }
+
+.sidebar-link {
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 0.9375rem;
+  letter-spacing: -0.005em;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.1s;
+}
+.sidebar-link:hover { background: rgba(255, 255, 255, 0.05); }
+.sidebar-link:active { transform: scale(0.98); }
+.sidebar-link.active { background: rgba(242, 122, 94, 0.14); color: var(--orange); }
+.sidebar-link.active .sidebar-icon { opacity: 1; }
+.sidebar-link.active .sidebar-badge { background: rgba(242, 122, 94, 0.22); color: var(--orange); }
+.sidebar-badge { border-radius: var(--radius); font-variant-numeric: tabular-nums; }
+
+.form-input, .form-select, .form-textarea, .filter-select, .search-input {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.2s;
+}
+.form-input:hover, .form-select:hover, .form-textarea:hover, .filter-select:hover, .search-input:hover { background-color: rgba(255, 255, 255, 0.06); }
+.form-input:focus, .form-select:focus, .form-textarea:focus, .filter-select:focus, .search-input:focus {
+  border-color: var(--orange);
+  box-shadow: var(--focus-ring);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.tab-btn { text-transform: none; letter-spacing: -0.005em; font-size: 0.9375rem; padding: 14px 20px; transition: color 0.2s var(--ease-out), transform 0.1s; }
+.tabs { border-bottom: 1px solid var(--hairline); }
+.action-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hairline); transition: border-color 0.2s var(--ease-out), color 0.2s, transform 0.1s; }
+.action-btn:hover { border-color: rgba(255, 255, 255, 0.4); }
+
+/* ---------- Tables ---------- */
+th { border-bottom: 1px solid var(--hairline); }
+td { border-bottom: 1px solid var(--hairline); padding: 16px 20px; }
+tr:hover td { background: rgba(255, 255, 255, 0.03); }
+tbody tr td { transition: background-color 0.2s; }
+.badge { border-radius: var(--radius); letter-spacing: 0.06em; padding: 5px 10px; font-size: 0.6875rem; }
+.progress-bar, .mini-progress { border-radius: 0; }
+.progress-fill, .mini-progress > div { border-radius: 0; transition: width 0.6s var(--ease-out); }
+.progress-bar { background: #1c1c1c; height: 4px; }
+
+/* ---------- Kanban: direct manipulation ---------- */
+.kanban-column { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--hairline); transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+.kanban-column:has(.drop-target) { background: rgba(242, 122, 94, 0.06); border-color: rgba(242, 122, 94, 0.45); }
+.kanban-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s var(--ease-out), transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background-color 0.2s;
+}
+.kanban-card:hover { border-color: var(--hairline-strong); background: rgba(255, 255, 255, 0.07); transform: translateY(-2px); }
+.kanban-card:active { cursor: grabbing; transform: scale(0.985); transition-duration: 90ms; }
+.kanban-card.dragging { opacity: 0.92; transform: scale(1.03) rotate(0.6deg); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6); }
+.kanban-card-tag { border-radius: var(--radius); }
+.kanban-count { border-radius: var(--radius); background: rgba(255, 255, 255, 0.08); font-variant-numeric: tabular-nums; }
+.kanban-move { border-radius: var(--radius); background: rgba(255, 255, 255, 0.05); border-color: var(--hairline); }
+
+/* ---------- Modals: a thick material that materializes ---------- */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s;
+}
+.modal {
+  background: var(--material-thick);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid var(--hairline);
+  border-top-color: var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  filter: blur(6px);
+  transition: transform 0.45s var(--ease-out), opacity 0.25s var(--ease-out), filter 0.4s var(--ease-out);
+}
+.modal-overlay.active .modal { opacity: 1; transform: none; filter: none; }
+.modal-header { border-bottom: 1px solid var(--hairline); padding: 26px 36px; }
+.modal-body { padding: 32px 36px; }
+.modal-footer { background: rgba(255, 255, 255, 0.025); border-top: 1px solid var(--hairline); padding: 20px 36px; }
+.modal-close { border-color: var(--hairline-strong); transition: border-color 0.2s, color 0.2s, transform 0.1s; }
+.modal-close:active { transform: scale(0.92); }
+
+/* ---------- Feedback surfaces ---------- */
+.toast {
+  background: var(--material-thick);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--orange);
+  animation: toastIn 0.5s var(--ease-out);
+}
+.toast.error { border-left-color: #ff6b6b; }
+.toast.warning { border-left-color: #FFB74D; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-10px) scale(0.97); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.banner { border-radius: var(--radius); }
+.timeline-content, .portfolio-item, .metric { border-radius: var(--radius); border-color: var(--hairline); }
+.timeline-content { background: rgba(255, 255, 255, 0.03); }
+.warning-box, .task-item { border-radius: var(--radius); }
+.chart-bar { border-radius: 0; background: var(--orange); }
+.chart-bar:hover { background: var(--orange-light); }
+
+
+/* ---------- Polish: density, wrapping, status markers ---------- */
+.col-dot { width: 8px; height: 8px; flex: none; background: var(--gray-500); }
+.col-rascunho { background: #8a8a8a; }
+.col-afazer { background: #FFB74D; }
+.col-fazendo { background: #4FACFE; }
+.col-feito { background: #67d391; }
+.col-pausado { background: #b0b0b0; }
+.kanban-title { letter-spacing: -0.01em; font-weight: 600; }
+.kanban-card-meta { flex-wrap: wrap; gap: 6px 10px; }
+.kanban-card-date { font-size: 0.75rem; }
+.page-subtitle { margin-bottom: 28px; }
+.sidebar { width: 248px; }
+.main-content { padding: 40px; }
+td, th { padding-left: 14px; padding-right: 14px; }
+td:first-child, th:first-child { min-width: 240px; }
+td.text-small { white-space: nowrap; }
+.actions-cell { flex-wrap: nowrap; }
+.action-btn { width: 32px; height: 32px; flex: none; }
+.filters-bar { gap: 12px; }
+.sidebar { padding: 32px 20px; }
+.sidebar-link { white-space: nowrap; }
+td, th { padding-left: 12px; padding-right: 12px; }
+td:first-child, th:first-child { min-width: 220px; padding-left: 20px; }
+.badge-neutral { white-space: normal; line-height: 1.3; }
+.actions-cell { gap: 4px; }
+.main-content { padding: 36px 32px; }
+td, th { padding-left: 10px; padding-right: 10px; }
+td:first-child, th:first-child { min-width: 150px; padding-left: 16px; }
+.action-btn { width: 30px; height: 30px; }
+.sidebar { width: 224px; }
+td:first-child, th:first-child { min-width: 180px; }
+.card-body:has(> .table-container) { padding: 4px 8px 8px; }
+th { letter-spacing: 0.08em; }
+td:first-child, th:first-child { min-width: 200px; }
+@media (max-width: 768px) {
+  .sidebar { width: 100%; }
+  .tabs { overflow-x: auto; }
+  .tab-btn { white-space: nowrap; }
+  .filters-bar > * { max-width: 100%; }
+  .toast-container { left: 16px; right: 16px; }
+  .toast { min-width: 0; }
+  .main-content { padding: 24px; }
+}
+
+
+/* ---------- Layout system: one gutter, one container, one rhythm ---------- */
+:root { --gutter: 28px; --container: 1480px; --gap: 24px; }
+.header { padding: 0 var(--gutter); }
+.sidebar { padding: 28px 16px; }
+.sidebar-title { padding: 0 14px; }
+.main-content { padding: 36px var(--gutter) 64px; }
+.main-content > * { max-width: var(--container); margin-left: auto; margin-right: auto; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 32px; }
+.page-head .page-subtitle { margin-bottom: 0; }
+.page-head .page-title { margin-bottom: 10px; }
+.page-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.banner { margin-bottom: var(--gap); }
+#backupBanner:empty, #alertBar:empty { display: none; }
+
+#page-dashboard { display: flex; flex-direction: column; gap: var(--gap); }
+#page-dashboard > .stats-grid, #page-dashboard > .card, #page-dashboard > .dashboard-section, #page-dashboard > .page-head { margin: 0 !important; }
+#page-dashboard > .page-head { margin-bottom: 8px !important; }
+.dashboard-section { margin: 0; }
+.dashboard-section > .executive-grid, .dashboard-section > .card { margin-bottom: var(--gap) !important; }
+.dashboard-section > :last-child { margin-bottom: 0 !important; }
+.executive-grid { gap: var(--gap); }
+.executive-grid > .card { display: flex; flex-direction: column; }
+.executive-grid > .card > .card-body { flex: 1; }
+.stats-grid { gap: var(--gap); margin-top: 0; margin-bottom: 0; }
+.stat-card { padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; }
+.stat-label { margin-bottom: 16px; }
+.stat-change { margin-top: 12px; }
+.filters-bar { display: grid; grid-template-columns: minmax(220px, 1.6fr) repeat(5, minmax(0, 1fr)) auto; gap: 12px; align-items: stretch; margin-bottom: var(--gap); }
+.filters-bar .search-box, .filters-bar .search-input { width: 100%; }
+.filters-bar .filter-select { width: 100%; min-width: 0; }
+.filters-bar .btn { justify-content: center; white-space: nowrap; }
+.tabs { margin-bottom: 20px; }
+.kanban-filters { margin-bottom: var(--gap); }
+.kanban-board { gap: 16px; align-items: start; }
+.kanban-column { padding: 16px; min-height: 420px; }
+.kanban-header { margin-bottom: 16px; }
+.kanban-cards { gap: 12px; }
+.kanban-card { padding: 16px; }
+.card-header { min-height: 64px; }
+
+/* chart */
+.chart-row { height: 190px; padding-top: 32px; margin-bottom: 36px; justify-content: space-around; gap: 20px; border-bottom: 1px solid var(--hairline-strong); }
+.chart-bar { flex: 1; max-width: 76px; min-width: 28px; }
+.chart-value { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600; color: var(--gray-300); font-variant-numeric: tabular-nums; }
+.chart-label { bottom: -26px; font-size: 0.75rem; color: var(--gray-400); }
+
+@media (max-width: 1200px) {
+  .filters-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filters-bar .search-box { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  :root { --gutter: 16px; --gap: 16px; }
+  .main-content { padding: 24px var(--gutter) 48px; }
+  .sidebar { padding: 8px 12px; }
+  .page-head { margin-bottom: 24px; }
+  .filters-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { min-height: 0; }
+}
+
+
+/* ---------- Final alignment pass ---------- */
+.sidebar-icon { flex: none; width: 18px; height: 18px; opacity: 0.85; }
+.sidebar-link { gap: 12px; }
+.stat-card { justify-content: flex-start; }
+.stat-value { margin-top: 0; }
+.stat-card .stat-change { margin-top: 10px; }
+
+.dashboard-section .empty-state, .card-body .empty-state { padding: 36px 16px; }
+.empty-icon { font-size: 40px; margin-bottom: 14px; }
+/* modal: header and footer stay in view, only the body scrolls */
+.modal { display: flex; flex-direction: column; overflow: hidden; max-height: min(90vh, 900px); }
+.modal-header, .modal-footer { flex: none; }
+.modal-body { flex: 1 1 auto; overflow-y: auto; min-height: 0; }
+.modal-overlay { padding: 16px; }
+@media (max-width: 768px) {
+  .modal-header { padding: 18px 20px; }
+  .modal-body { padding: 20px; }
+  .modal-footer { padding: 14px 20px; flex-wrap: wrap; }
+}
+
+
+/* ---------- Dropdowns: dark popup, readable without hovering ---------- */
+:root { color-scheme: dark; }
+select, input, textarea { color-scheme: dark; }
+select option, select optgroup {
+  background-color: #111111;
+  color: #ffffff;
+}
+select option:checked {
+  background: #F27A5E linear-gradient(0deg, #F27A5E, #F27A5E);
+  color: #000000;
+}
+select option:disabled { color: #777777; }
+
+/* ---------- Hover / click effects ---------- */
+.btn, .btn-contact, .sidebar-link, .action-btn, .modal-close { position: relative; overflow: hidden; }
+
+/* click ripple (created by script on pointerdown) */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(0);
+  opacity: 1;
+  pointer-events: none;
+  animation: ripple 0.65s var(--ease-out) forwards;
+}
+.btn-primary .ripple, .btn-contact .ripple { background: rgba(0, 0, 0, 0.22); }
+.sidebar-link .ripple { background: rgba(242, 122, 94, 0.28); }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* primary buttons: lift, glow and a light sweep */
+.btn-primary, .btn-contact { transition: background-color 0.2s var(--ease-out), transform 0.25s var(--ease-out), box-shadow 0.3s var(--ease-out); }
+.btn-primary::before, .btn-contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.btn-primary:hover::before, .btn-contact:hover::before { transform: translateX(130%); transition: transform 0.75s var(--ease-out); }
+.btn-primary:hover, .btn-contact:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(242, 122, 94, 0.38); }
+.btn-primary:active, .btn-contact:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(242, 122, 94, 0.3); }
+
+/* ghost buttons: coral edge + soft halo */
+.btn-ghost:hover { border-color: rgba(242, 122, 94, 0.7); box-shadow: 0 0 0 3px rgba(242, 122, 94, 0.1); transform: translateY(-1px); }
+.btn-ghost:active { transform: scale(0.97); box-shadow: none; }
+
+/* icon buttons */
+.action-btn svg, .sidebar-icon, .modal-close { transition: transform 0.3s var(--ease-out), color 0.2s; }
+.action-btn:hover { transform: translateY(-2px); border-color: rgba(242, 122, 94, 0.7); color: var(--orange); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); }
+.action-btn:hover svg { transform: scale(1.14); }
+.action-btn.delete:hover { border-color: #ff6b6b; color: #ff6b6b; box-shadow: 0 6px 16px rgba(255, 107, 107, 0.18); }
+.modal-close:hover { transform: rotate(90deg); border-color: var(--orange); color: var(--orange); }
+
+/* sidebar */
+.sidebar-link:hover .sidebar-icon { transform: translateX(3px) scale(1.08); }
+.sidebar-link.active { box-shadow: inset 3px 0 0 var(--orange); }
+
+/* tabs: underline slides in on hover, full when active */
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.tab-btn:hover::after { transform: scaleX(0.35); }
+.tab-btn.active::after { transform: scaleX(1); }
+
+/* table rows and cards */
+tbody td:first-child { transition: box-shadow 0.25s var(--ease-out), background-color 0.2s; }
+tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
+tr.row-overdue:hover td:first-child, tr.row-overdue td:first-child { box-shadow: inset 3px 0 0 #ff6b6b; }
+.stat-card:hover { border-color: rgba(242, 122, 94, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px rgba(242, 122, 94, 0.1); }
+.kanban-card:hover { border-color: rgba(242, 122, 94, 0.5); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); }
+.portfolio-item:hover, .timeline-content:hover { border-color: rgba(242, 122, 94, 0.45); }
+.timeline-content { transition: border-color 0.25s var(--ease-out), transform 0.3s var(--ease-out); }
+.timeline-content:hover { transform: translateX(3px); }
+.chart-bar { transform-origin: bottom; transition: background-color 0.2s, transform 0.3s var(--ease-out); }
+.chart-bar:hover { transform: scaleY(1.04); }
+
+/* fields: coral hint on hover, pulse when opened/focused */
+.form-input:hover, .form-select:hover, .form-textarea:hover, .filter-select:hover, .search-input:hover { border-color: rgba(242, 122, 94, 0.5); }
+.form-input:focus, .form-select:focus, .form-textarea:focus, .filter-select:focus, .search-input:focus { animation: focusPulse 0.55s var(--ease-out); }
+@keyframes focusPulse { 0% { box-shadow: 0 0 0 0 rgba(242, 122, 94, 0.5); } 100% { box-shadow: 0 0 0 7px rgba(242, 122, 94, 0); } }
+.filter-select, .form-select { cursor: pointer; }
+.task-item { transition: background-color 0.2s, transform 0.2s var(--ease-out); }
+.task-item:hover { background: rgba(255, 255, 255, 0.06); transform: translateX(2px); }
+
+/* pages fade up when opened */
+.page-content:not(.hidden) { animation: pageIn 0.5s var(--ease-out); }
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Accessibility signals ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .modal, .modal-overlay.active .modal { transform: none !important; filter: none !important; transition: opacity 0.2s linear !important; }
+  .stat-card:hover, .kanban-card:hover, .kanban-card:active, .kanban-card.dragging { transform: none !important; }
+  .btn:active, .btn-contact:active, .action-btn:active, .sidebar-link:active, .tab-btn:active { transform: none !important; }
+  .toast { animation: toastFade 0.2s linear; }
+  .progress-fill, .mini-progress > div { transition: none; }
+  .ripple, .btn-primary::before, .btn-contact::before { display: none; }
+  .page-content:not(.hidden) { animation: none; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus, .filter-select:focus, .search-input:focus { animation: none; }
+  .btn-primary:hover, .btn-contact:hover, .btn-ghost:hover, .action-btn:hover, .modal-close:hover,
+  .timeline-content:hover, .task-item:hover, .chart-bar:hover { transform: none !important; }
+  .action-btn:hover svg, .sidebar-link:hover .sidebar-icon { transform: none; }
+}
+@keyframes toastFade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .header, .toast { background: #0a0a0a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .modal { background: #0d0d0d; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .modal-overlay { background: rgba(0, 0, 0, 0.88); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --hairline: rgba(255, 255, 255, 0.4); --hairline-strong: rgba(255, 255, 255, 0.6); }
+  .gray-400, .page-subtitle, .text-muted { color: #d0d0d0; }
+  .header, .modal, .toast { background: #000; }
+}
+
+@media print {
+  .main-content { -webkit-mask-image: none; mask-image: none; }
+  .modal { filter: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a class="header-brand" href="#">
+    <div class="header-logo">
+      <svg class="header-logo-svg" viewBox="0 0 225 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M67.1227 0.751803C67.3459 0.751803 67.5286 0.934762 67.5286 1.15838V4.00442C67.5286 4.22803 67.3459 4.41099 67.1227 4.41099H58.0904L55.6548 6.85046V22.3004C55.6548 22.526 55.4721 22.707 55.2488 22.707H52.4072C52.1839 22.707 52.0013 22.526 52.0013 22.3004V6.85046L49.5656 4.41099H40.5334C40.3101 4.41099 40.1274 4.22803 40.1274 4.00442V1.15838C40.1274 0.934762 40.3101 0.751803 40.5334 0.751803H67.1227Z" fill="#FFFFFF"/>
+            <path d="M105.484 0.751803H102.643C102.417 0.751803 102.237 0.934762 102.237 1.15838V22.3004C102.237 22.526 102.417 22.707 102.643 22.707H105.484C105.71 22.707 105.89 22.526 105.89 22.3004V1.15838C105.89 0.934762 105.71 0.751803 105.484 0.751803Z" fill="#FFFFFF"/>
+            <path d="M115.02 4.41099L115.024 11.7294H128.826C129.051 11.7294 129.232 11.9123 129.232 12.136V14.982C129.232 15.2056 129.051 15.3886 128.826 15.3886H115.024V22.3004C115.024 22.526 114.843 22.707 114.618 22.707H111.776C111.551 22.707 111.371 22.526 111.371 22.3004V5.63072C111.371 2.93715 113.55 0.751803 116.242 0.751803H136.539C136.764 0.751803 136.945 0.934762 136.945 1.15838V4.00442C136.945 4.22803 136.764 4.41099 136.539 4.41099H115.02Z" fill="#FFFFFF"/>
+            <path d="M166.173 5.63072C166.173 2.93715 163.993 0.751803 161.302 0.751803H145.47C142.778 0.751803 140.598 2.93715 140.598 5.63072V17.828C140.598 20.5216 142.778 22.707 145.47 22.707H161.302C163.993 22.707 166.173 20.5216 166.173 17.828V5.63072ZM162.519 19.0498H144.252V4.41099H162.519V19.0498Z" fill="#FFFFFF"/>
+            <path d="M194.995 19.0478C195.218 19.0478 195.401 19.2307 195.401 19.4543V22.3004C195.401 22.526 195.218 22.707 194.995 22.707H174.698C172.006 22.707 169.826 20.5216 169.826 17.828V1.15838C169.826 0.934762 170.009 0.751803 170.232 0.751803H173.074C173.297 0.751803 173.48 0.934762 173.48 1.15838V19.0478H194.995Z" fill="#FFFFFF"/>
+            <path d="M71.1821 22.3004C71.1821 22.526 71.3648 22.707 71.5881 22.707H74.4296C74.6529 22.707 74.8356 22.526 74.8356 22.3004V4.41099H91.2763L93.1031 6.24059V9.89978L91.2763 11.7294H80.7218C80.4985 11.7294 80.3158 11.9123 80.3158 12.136V14.982C80.3158 15.2056 80.4985 15.3886 80.7218 15.3886H91.2763L93.1031 17.2182V22.3004C93.1031 22.526 93.2837 22.707 93.509 22.707H96.3506C96.5759 22.707 96.7565 22.526 96.7565 22.3004V17.4093C96.7565 16.1143 96.243 14.8742 95.3297 13.9594L95.216 13.8456C95.0577 13.687 95.0577 13.4289 95.216 13.2703L95.3297 13.1565C96.243 12.2417 96.7565 10.9996 96.7565 9.70666V6.42965C96.7565 5.1347 96.243 3.89464 95.3297 2.97984L94.5299 2.17889C93.6166 1.26409 92.3784 0.74977 91.0855 0.74977H76.0534C73.362 0.74977 71.1821 2.93512 71.1821 5.62869V22.3004Z" fill="#FFFFFF"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M217.334 0.751803C218.625 0.751803 219.865 1.26612 220.778 2.18092L223.202 4.60818C224.115 5.52298 224.629 6.76507 224.629 8.05799V15.4008C224.629 16.6957 224.115 17.9358 223.202 18.8506L220.778 21.2778C219.865 22.1926 218.627 22.707 217.334 22.707H199.054V9.89978H202.708V19.0478H217.525L220.975 15.5919V7.8669L217.525 4.41099H199.054V0.751803H217.334Z" fill="#FFFFFF"/>
+            <path d="M29.7858 5.54388C30.1231 5.6553 30.0428 6.15243 29.6874 6.15243H18.3199C18.1802 6.15243 18.0574 6.24483 18.019 6.37885L13.2521 23.0238C13.1524 23.3719 12.6383 23.3001 12.6383 22.9381V10.6498C12.6383 10.5114 12.5469 10.3895 12.4139 10.3504L0.224655 6.76404C-0.1219 6.66208 -0.0481407 6.15243 0.31317 6.15243H12.3254C12.4982 6.15243 12.6383 6.01266 12.6383 5.84024V0.31242C12.6383 0.099605 12.847 -0.0508299 13.0496 0.0160565L29.7858 5.54388Z" fill="#F27A5E"/>
+          </svg>
+     </div>
+  </a>
+  <button class="btn-contact" onclick="openModal('newPlan')">+ Novo Plano</button>
+</header>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navegação</div>
+      <a class="sidebar-link active" data-page="dashboard" href="#" onclick="showPage('dashboard')">
+        <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a class="sidebar-link" data-page="plans" href="#" onclick="showPage('plans')">
+        <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        Planos de Ação
+        <span class="sidebar-badge" id="totalPlans">0</span>
+      </a>
+      <a class="sidebar-link" data-page="kanban" href="#" onclick="showPage('kanban')">
+        <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="11" rx="1"/><rect x="17" y="3" width="4" height="7" rx="1"/></svg>
+        Kanban
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div id="backupBanner"></div>
+    <div id="alertBar"></div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="page-dashboard" class="page-content">
+      <div class="page-head">
+        <div>
+          <div class="page-label">Visão Geral</div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Acompanhe os planos de ação de comercial e marketing em um só lugar.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" onclick="window.print()">Imprimir / PDF</button>
+          <button class="btn btn-primary" onclick="openModal('newStrategicPlan')">+ Novo Plano Estratégico</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de Ações</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Concluídas</div>
+          <div class="stat-value stat-accent" id="statDone">0</div>
+          <div class="stat-change">
+            <span class="positive" id="statDonePct">0%</span> de conclusão
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Em Andamento</div>
+          <div class="stat-value" id="statProgress">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Atrasadas</div>
+          <div class="stat-value" id="statOverdue" style="color:#ff6b6b">0</div>
+        </div>
+      </div>
+
+      <div class="card mb-32">
+        <div class="card-header">
+          <h3 class="card-title">Ações por Departamento</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <span class="text-small text-muted">Comercial</span>
+                <span class="text-small" id="comercialCount">0 ações</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="comercialBar" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <span class="text-small text-muted">Marketing</span>
+                <span class="text-small" id="marketingCount">0 ações</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="marketingBar" style="width:0%; background:#FFB74D"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-small text-muted" id="deptNote" style="margin-top:16px"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Últimas Ações Adicionadas</h3>
+          <button class="btn btn-sm btn-ghost" onclick="showPage('plans')">Ver todas</button>
+        </div>
+        <div class="card-body">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ação</th>
+                  <th>Empreendimento</th>
+                  <th>Depto</th>
+                  <th>Prioridade</th>
+                  <th>Status</th>
+                  <th>Prazo</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardTable">
+                <tr><td colspan="6" class="text-muted text-center" style="padding:40px">Nenhuma ação cadastrada ainda</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXECUTIVE SUMMARY (shown inside Dashboard) -->
+    <div id="page-executive" class="page-content hidden">
+      <div class="executive-grid equal">
+        <div class="card"><div class="card-header"><h3 class="card-title">Progresso por Empreendimento</h3></div><div class="card-body"><div id="executiveChart" class="chart-row"></div></div></div>
+        <div class="card"><div class="card-header"><h3 class="card-title">Carga por Responsável</h3><span class="text-small text-muted">Ações em aberto</span></div><div class="card-body"><div id="ownerList"></div></div></div>
+      </div>
+      <div class="card" style="margin-bottom:24px"><div class="card-header"><h3 class="card-title">Orçamento das Ações</h3><span class="text-small text-muted">Previsto x realizado por empreendimento</span></div><div class="card-body"><div class="table-container"><table><thead><tr><th>Empreendimento</th><th>Previsto</th><th>Realizado</th><th>Saldo</th><th>Uso</th></tr></thead><tbody id="budgetTable"></tbody></table></div></div></div>
+    </div>
+
+    <!-- PLANS PAGE -->
+    <div id="page-plans" class="page-content hidden">
+      <div class="page-head">
+        <div>
+          <div class="page-label">Gestão</div>
+          <h1 class="page-title">Planos de Ação</h1>
+          <p class="page-subtitle">Gerencie todas as ações de comercial e marketing.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-sm btn-ghost" onclick="exportData()">Exportar JSON</button>
+          <button class="btn btn-sm btn-ghost" onclick="exportCSV()">Exportar CSV</button>
+          <button class="btn btn-sm btn-ghost" onclick="importData()">Importar</button>
+          <button class="btn btn-sm btn-ghost" onclick="openBackups()">Backups</button>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" class="search-input" placeholder="Buscar ação..." id="searchInput" oninput="filterPlans()">
+        </div>
+        <select class="filter-select" id="filterDepto" onchange="filterPlans()">
+          <option value="">Departamento</option>
+          <option value="comercial">Comercial</option>
+          <option value="marketing">Marketing</option>
+        </select>
+        <select class="filter-select" id="filterStatus" onchange="filterPlans()">
+          <option value="">Status</option>
+          <option value="rascunho">Rascunho</option>
+          <option value="afazer">A Fazer</option>
+          <option value="fazendo">Fazendo</option>
+          <option value="feito">Feito</option>
+          <option value="pausado">Pausado</option>
+        </select>
+        <select class="filter-select" id="filterPriority" onchange="filterPlans()">
+          <option value="">Prioridade</option>
+          <option value="alta">Alta</option>
+          <option value="media">Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+        <select class="filter-select" id="filterProject" onchange="filterPlans()">
+          <option value="">Empreendimento</option>
+          <option value="vind">Vind Residence</option>
+          <option value="yarden">Yarden</option>
+          <option value="corporativas">Corporativas</option>
+          <option value="geral">Geral</option>
+        </select>
+        <select class="filter-select" id="filterOwner" onchange="filterPlans()">
+          <option value="">Responsável</option>
+        </select>
+        <button class="btn btn-sm btn-ghost" onclick="clearFilters()">Limpar filtros</button>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="title" onclick="sortBy('title')">Ação</th>
+                  <th class="sortable" data-sort="empreendimento" onclick="sortBy('empreendimento')">Empreendimento</th>
+                  <th class="sortable" data-sort="depto" onclick="sortBy('depto')">Departamento</th>
+                  <th class="sortable" data-sort="owner" onclick="sortBy('owner')">Responsável</th>
+                  <th class="sortable" data-sort="priority" onclick="sortBy('priority')">Prioridade</th>
+                  <th class="sortable" data-sort="status" onclick="sortBy('status')">Status</th>
+                  <th class="sortable" data-sort="dueDate" onclick="sortBy('dueDate')">Prazo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="plansTable">
+                <tr><td colspan="8" class="text-muted" style="padding:60px; text-align:center">
+                  <div class="empty-state" style="padding:20px">
+                    <div class="empty-icon">📋</div>
+                    <div class="empty-title">Nenhum plano de ação criado</div>
+                    <div class="empty-text">Clique em "+ Novo Plano" para começar</div>
+                  </div>
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KANBAN PAGE -->
+    <div id="page-kanban" class="page-content hidden">
+      <div class="page-head">
+        <div>
+          <div class="page-label">Visualização</div>
+          <h1 class="page-title">Kanban Board</h1>
+          <p class="page-subtitle">Arraste e solte para alterar o status das ações.</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="kanbanTabs">
+        <button class="tab-btn active" onclick="switchKanbanTab('todos', this)">Todos</button>
+        <button class="tab-btn" onclick="switchKanbanTab('vind', this)">Vind Residence</button>
+        <button class="tab-btn" onclick="switchKanbanTab('yarden', this)">Yarden</button>
+        <button class="tab-btn" onclick="switchKanbanTab('corporativas', this)">Corporativas</button>
+      </div>
+
+      <div class="kanban-filters">
+        <select class="filter-select" id="kanbanDepto" onchange="renderKanban()">
+          <option value="">Departamento</option>
+          <option value="comercial">Comercial</option>
+          <option value="marketing">Marketing</option>
+        </select>
+        <select class="filter-select" id="kanbanOwner" onchange="renderKanban()">
+          <option value="">Responsável</option>
+        </select>
+      </div>
+
+      <div class="kanban-board" id="kanbanBoard">
+        <div class="kanban-column" data-status="rascunho">
+          <div class="kanban-header">
+            <div class="kanban-title"><span class="col-dot col-rascunho"></span>Rascunho</div>
+            <span class="kanban-count" id="countRascunho">0</span>
+          </div>
+          <div class="kanban-cards" id="colRascunho"></div>
+        </div>
+        <div class="kanban-column" data-status="afazer">
+          <div class="kanban-header">
+            <div class="kanban-title"><span class="col-dot col-afazer"></span>A Fazer</div>
+            <span class="kanban-count" id="countAfazer">0</span>
+          </div>
+          <div class="kanban-cards" id="colAfazer"></div>
+        </div>
+        <div class="kanban-column" data-status="fazendo">
+          <div class="kanban-header">
+            <div class="kanban-title"><span class="col-dot col-fazendo"></span>Fazendo</div>
+            <span class="kanban-count" id="countFazendo">0</span>
+          </div>
+          <div class="kanban-cards" id="colFazendo"></div>
+        </div>
+        <div class="kanban-column" data-status="feito">
+          <div class="kanban-header">
+            <div class="kanban-title"><span class="col-dot col-feito"></span>Feito</div>
+            <span class="kanban-count" id="countFeito">0</span>
+          </div>
+          <div class="kanban-cards" id="colFeito"></div>
+        </div>
+        <div class="kanban-column" data-status="pausado">
+          <div class="kanban-header">
+            <div class="kanban-title"><span class="col-dot col-pausado"></span>Pausado</div>
+            <span class="kanban-count" id="countPausado">0</span>
+          </div>
+          <div class="kanban-cards" id="colPausado"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS PAGE -->
+    <div id="page-reports" class="page-content hidden">
+      <div class="page-label">Indicadores de execução</div>
+      <h2 class="page-title" style="font-size:36px">Relatórios</h2>
+      <p class="page-subtitle">Análise de desempenho dos planos de ação.</p>
+
+      <div class="stats-grid" style="margin-bottom:var(--gap); grid-template-columns:repeat(2, minmax(0, 1fr))">
+        <div class="stat-card">
+          <div class="stat-label">Ações no Prazo</div>
+          <div class="stat-value" id="reportOnTime">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Próximos 7 dias</div>
+          <div class="stat-value" id="reportNext7">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Linha do Tempo — Próximos Prazos</h3>
+        </div>
+        <div class="card-body">
+          <div class="timeline" id="timelineContainer">
+            <div class="empty-state">
+              <div class="empty-icon">📅</div>
+              <div class="empty-title">Nenhuma ação com prazo próximo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL NEW/EDIT PLAN -->
+<div class="modal-overlay" id="modalPlan">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Novo Plano de Ação</h2>
+      <button class="modal-close" onclick="closeModal('plan')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="planForm">
+        <input type="hidden" id="planId">
+        <div class="form-group">
+          <label class="form-label">Nome da Ação *</label>
+          <input type="text" class="form-input" id="planTitle" placeholder="Ex: Lançar campanha de mídias sociais" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descrição</label>
+          <textarea class="form-textarea" id="planDesc" placeholder="Descreva os detalhes da ação..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Plano estratégico</label>
+          <select class="form-select" id="planStrategic"><option value="">Ação operacional sem plano vinculado</option></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Empreendimento *</label>
+            <select class="form-select" id="planEmpreendimento" required>
+              <option value="">Selecione...</option>
+              <option value="vind">Vind Residence</option>
+              <option value="yarden">Yarden</option>
+              <option value="corporativas">Obras Corporativas</option>
+              <option value="geral">Geral (Trifold)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Departamento *</label>
+            <select class="form-select" id="planDepto" required>
+              <option value="">Selecione...</option>
+              <option value="comercial">Comercial</option>
+              <option value="marketing">Marketing</option>
+              <option value="ambos">Comercial + Marketing</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Responsável *</label>
+            <input type="text" class="form-input" id="planOwner" placeholder="Nome do responsável" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prioridade *</label>
+            <select class="form-select" id="planPriority" required>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="planStatus">
+              <option value="rascunho">Rascunho</option>
+              <option value="afazer">A Fazer</option>
+              <option value="fazendo">Fazendo</option>
+              <option value="feito">Feito</option>
+              <option value="pausado">Pausado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prazo Final *</label>
+            <input type="date" class="form-input" id="planDueDate" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de Início</label>
+          <input type="date" class="form-input" id="planStartDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vinculada a</label>
+          <select class="form-select" id="planParent">
+            <option value="">Nenhuma (ação independente)</option>
+          </select>
+          <p class="text-small text-muted" style="margin-top:6px">Quando a ação vinculada for concluída, esta será sugerida para início.</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Orçamento Previsto (R$)</label>
+          <input type="number" class="form-input" id="planBudget" placeholder="0.00" step="0.01">
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Custo Realizado (R$)</label><input type="number" class="form-input" id="planActualBudget" placeholder="0.00" step="0.01"></div>
+          <div class="form-group"><label class="form-label">Avanço (%)</label><input type="number" class="form-input" id="planProgress" min="0" max="100" value="0"></div>
+        </div>
+        <div class="form-section">Governança</div>
+        <div class="form-group"><label class="form-label">Riscos e plano de contingência</label><textarea class="form-textarea" id="planRisks" placeholder="Risco, impacto e como será tratado..."></textarea></div>
+        <div class="form-group"><label class="form-label">Bloqueio ou decisão necessária</label><textarea class="form-textarea" id="planBlocker" placeholder="O que precisa ser decidido, por quem e até quando?"></textarea></div>
+        <div class="form-group"><label class="form-label">Subtarefas (uma por linha)</label><textarea class="form-textarea" id="planTasks" placeholder="Ex.: Aprovar briefing&#10;Ex.: Publicar campanha"></textarea></div>
+        <div class="form-group">
+          <label class="form-label">Observações</label>
+          <textarea class="form-textarea" id="planNotes" placeholder="Anotações adicionais..." style="min-height:80px"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost hidden" id="planDeleteBtn" style="margin-right:auto;color:#ff6b6b;border-color:#ff6b6b" onclick="deletePlanFromForm()">Excluir ação</button>
+      <button class="btn btn-ghost" onclick="closeModal('plan')">Cancelar</button>
+      <button class="btn btn-primary" onclick="savePlan()">Salvar Plano</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VIEW PLAN -->
+<div class="modal-overlay" id="modalStrategicPlan">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Plano Estratégico</h2><button class="modal-close" onclick="closeModal('strategicPlan')">&times;</button></div>
+    <div class="modal-body">
+      <form id="strategicForm">
+        <input type="hidden" id="strategicId">
+        <div class="form-group"><label class="form-label">Nome do plano *</label><input class="form-input" id="strategicTitle" placeholder="Ex.: Acelerar vendas do Vind Residence" required></div>
+        <div class="form-group"><label class="form-label">Objetivo estratégico *</label><textarea class="form-textarea" id="strategicObjective" placeholder="Qual transformação este plano deve gerar?" required></textarea></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Empreendimento *</label><select class="form-select" id="strategicProject" required><option value="vind">Vind Residence</option><option value="yarden">Yarden</option><option value="corporativas">Corporativas</option><option value="geral">Geral</option></select></div><div class="form-group"><label class="form-label">Patrocinador / Diretor *</label><input class="form-input" id="strategicSponsor" placeholder="Nome" required></div></div>
+        <div class="form-section">Resultado e investimento</div>
+        <div class="form-row"><div class="form-group"><label class="form-label">KPI *</label><input class="form-input" id="strategicKpi" placeholder="Ex.: vendas mensais" required></div><div class="form-group"><label class="form-label">Unidade</label><input class="form-input" id="strategicUnit" placeholder="R$, %, unidades..."></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Linha de base</label><input type="number" class="form-input" id="strategicBaseline" step="any"></div><div class="form-group"><label class="form-label">Meta *</label><input type="number" class="form-input" id="strategicTarget" step="any" required></div><div class="form-group"><label class="form-label">Resultado atual</label><input type="number" class="form-input" id="strategicCurrent" step="any"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Orçamento previsto (R$)</label><input type="number" class="form-input" id="strategicBudget" step="0.01"></div><div class="form-group"><label class="form-label">Orçamento realizado (R$)</label><input type="number" class="form-input" id="strategicActual" step="0.01"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Início</label><input type="date" class="form-input" id="strategicStart"></div><div class="form-group"><label class="form-label">Prazo final *</label><input type="date" class="form-input" id="strategicDue" required></div><div class="form-group"><label class="form-label">Saúde</label><select class="form-select" id="strategicHealth"><option value="healthy">Saudável</option><option value="attention">Atenção</option><option value="risk">Em risco</option></select></div></div>
+        <div class="form-group"><label class="form-label">Riscos principais</label><textarea class="form-textarea" id="strategicRisks"></textarea></div>
+        <div class="form-group"><label class="form-label">Decisão solicitada à diretoria</label><textarea class="form-textarea" id="strategicDecision" placeholder="Registre apenas a decisão objetiva necessária."></textarea></div>
+      </form>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost hidden" id="strategicDeleteBtn" style="margin-right:auto;color:#ff6b6b;border-color:#ff6b6b" onclick="deleteStrategicPlan()">Excluir plano</button><button class="btn btn-ghost" onclick="closeModal('strategicPlan')">Cancelar</button><button class="btn btn-primary" onclick="saveStrategicPlan()">Salvar Plano</button></div>
+  </div>
+</div>
+
+<!-- MODAL VIEW PLAN -->
+<div class="modal-overlay" id="modalView">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Detalhes da Ação</h2>
+      <button class="modal-close" onclick="closeModal('view')">&times;</button>
+    </div>
+    <div class="modal-body" id="viewContent"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="viewDeleteBtn" style="margin-right:auto;color:#ff6b6b;border-color:#ff6b6b">Excluir</button>
+      <button class="btn btn-ghost" onclick="closeModal('view')">Fechar</button>
+      <button class="btn btn-primary" id="viewEditBtn">Editar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BACKUPS -->
+<div class="modal-overlay" id="modalBackups">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Backups automáticos</h2><button class="modal-close" onclick="closeModal('backups')">&times;</button></div>
+    <div class="modal-body">
+      <p class="text-small text-muted" style="margin-bottom:12px">Cópias guardadas neste navegador antes de importações, exclusões e a cada alteração (no máximo uma a cada 10 min). Restaurar não apaga nada: cria antes um novo backup do estado atual.</p>
+      <div id="backupList"></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('backups')">Fechar</button></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ============================================================
+// STORAGE
+// ============================================================
+const LS = {
+  plans: 'trifold_plans',
+  strat: 'trifold_strategic_plans',
+  snaps: 'trifold_snapshots',
+  lastSnap: 'trifold_last_snapshot_at',
+  lastExport: 'trifold_last_export'
+};
+let corruptNotice = false;
+let bannerSnoozed = false;
+
+function readList(key) {
+  let raw = null;
+  try { raw = localStorage.getItem(key); } catch (e) { return []; }
+  if (!raw) return [];
+  try {
+    const v = JSON.parse(raw);
+    if (!Array.isArray(v)) throw new Error('formato inesperado');
+    return v.filter(x => x && typeof x === 'object');
+  } catch (e) {
+    // Preserve the unreadable content under another key so nothing is lost.
+    try { localStorage.setItem(key + '_corrompido_' + Date.now(), raw); } catch (_) {}
+    corruptNotice = true;
+    return [];
+  }
+}
+
+let plans = readList(LS.plans);
+let strategicPlans = readList(LS.strat);
+plans.forEach(p => { if (!Array.isArray(p.tasks)) p.tasks = []; });
+
+let kanbanTab = 'todos';
+let sortState = { key: null, dir: 1 };
+
+const empreendimentos = { vind: 'Vind Residence', yarden: 'Yarden', corporativas: 'Corporativas', geral: 'Geral' };
+const deptos = { comercial: 'Comercial', marketing: 'Marketing', ambos: 'Comercial + Marketing' };
+const statusLabels = { rascunho: 'Rascunho', afazer: 'A Fazer', fazendo: 'Fazendo', feito: 'Feito', pausado: 'Pausado' };
+const priorityLabels = { alta: 'Alta', media: 'Média', baixa: 'Baixa' };
+const STATUS_ORDER = { rascunho: 0, afazer: 1, fazendo: 2, pausado: 3, feito: 4 };
+// Statuses in which an action has not started yet (dependencies do not block them).
+const NOT_STARTED = ["rascunho", "afazer"];
+const PRIORITY_ORDER = { alta: 0, media: 1, baixa: 2 };
+
+function saveData() {
+  try {
+    localStorage.setItem(LS.plans, JSON.stringify(plans));
+    localStorage.setItem(LS.strat, JSON.stringify(strategicPlans));
+  } catch (e) {
+    showToast('Não foi possível salvar (armazenamento cheio ou bloqueado). Exporte seus dados agora!', 'error');
+    return false;
+  }
+  takeSnapshot('Alteração automática');
+  return true;
+}
+
+function takeSnapshot(reason, force) {
+  try {
+    const now = Date.now();
+    const last = Number(localStorage.getItem(LS.lastSnap) || 0);
+    if (!force && now - last < 10 * 60 * 1000) return;
+    if (!plans.length && !strategicPlans.length) return;
+    let snaps = [];
+    try { snaps = JSON.parse(localStorage.getItem(LS.snaps) || '[]'); if (!Array.isArray(snaps)) snaps = []; } catch (_) { snaps = []; }
+    snaps.unshift({ at: new Date(now).toISOString(), reason, plans: JSON.parse(JSON.stringify(plans)), strategicPlans: JSON.parse(JSON.stringify(strategicPlans)) });
+    snaps = snaps.slice(0, 8);
+    while (snaps.length) {
+      try { localStorage.setItem(LS.snaps, JSON.stringify(snaps)); break; }
+      catch (e) { snaps.pop(); }
+    }
+    localStorage.setItem(LS.lastSnap, String(now));
+  } catch (e) { /* backups are best-effort */ }
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function esc(str) {
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : String(str);
+  return div.innerHTML;
+}
+function safeClass(v) { return String(v == null ? '' : v).replace(/[^a-z0-9_-]/gi, ''); }
+function projName(k) { return esc(empreendimentos[k] || k || '-'); }
+function deptoName(k) { return esc(deptos[k] || k || '-'); }
+function nowISO() { return new Date().toISOString(); }
+function newId(prefix) { return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); }
+
+function formatDate(dateStr) {
+  if (!dateStr) return '-';
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d)) return '-';
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ de /g, ' ').replace(/\./g, '');
+}
+function money(value) {
+  return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+}
+function todayMidnight() { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+function daysUntil(plan) {
+  if (!plan.dueDate) return null;
+  const due = new Date(plan.dueDate + 'T00:00:00');
+  if (isNaN(due)) return null;
+  return Math.round((due - todayMidnight()) / 86400000);
+}
+function isOverdue(plan) {
+  if (plan.status === 'feito') return false;
+  const d = daysUntil(plan);
+  return d !== null && d < 0;
+}
+function healthLabel(health) {
+  return health === 'risk' ? 'Em risco' : health === 'attention' ? 'Atenção' : 'Saudável';
+}
+function statusBadge(p) {
+  const k = p.status === 'feito' ? 'success' : p.status === 'fazendo' ? 'info' : (p.status === 'pausado' || p.status === 'rascunho') ? 'neutral' : 'warning';
+  return `<span class="badge badge-${k}">${esc(statusLabels[p.status] || p.status)}</span>`;
+}
+function priorityBadge(p) {
+  return `<span class="badge badge-priority-${safeClass(p.priority)}">${esc(priorityLabels[p.priority] || p.priority)}</span>`;
+}
+function parentOf(plan) { return plan.parent ? plans.find(x => x.id === plan.parent) : null; }
+function parentLine(plan) {
+  const parent = parentOf(plan);
+  return parent ? `<div style="margin-top:4px; font-size:11px; color:var(--orange); display:flex; align-items:center; gap:4px;"><span>↳</span> ${esc(parent.title)}</div>` : '';
+}
+function logChange(plan, text) {
+  if (!Array.isArray(plan.history)) plan.history = [];
+  plan.history.push({ at: nowISO(), text });
+  if (plan.history.length > 30) plan.history = plan.history.slice(-30);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  assembleDashboard();
+  const st = document.getElementById('filterStatus');
+  if (st && !st.querySelector('option[value="atrasada"]')) {
+    const o = document.createElement('option'); o.value = 'atrasada'; o.textContent = 'Atrasadas'; st.appendChild(o);
+  }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {}
+  takeSnapshot('Abertura do sistema');
+  renderAll();
+  showPage('dashboard');
+  document.querySelectorAll('.kanban-cards').forEach(col => {
+    col.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; col.classList.add('drop-target'); });
+    col.addEventListener('dragleave', e => { if (!col.contains(e.relatedTarget)) col.classList.remove('drop-target'); });
+    col.addEventListener('drop', e => {
+      e.preventDefault();
+      col.classList.remove('drop-target');
+      if (draggedId) updatePlanStatus(draggedId, col.parentElement.dataset.status);
+    });
+  });
+});
+
+// Dashboard is the single management page: executive and report sections are
+// moved into its document structure before the interface is rendered.
+function assembleDashboard() {
+  const dashboard = document.getElementById('page-dashboard');
+  const executive = document.getElementById('page-executive');
+  const reports = document.getElementById('page-reports');
+  if (!dashboard || !executive || !reports) return;
+  [executive, reports].forEach(section => {
+    section.classList.remove('page-content');
+    section.classList.remove('hidden');
+    section.classList.add('dashboard-section');
+  });
+  const operationalStats = dashboard.querySelector('.stats-grid');
+  operationalStats.after(executive);
+  dashboard.appendChild(reports);
+}
+
+function renderAll() {
+  populateOwnerFilters();
+  renderBanners();
+  renderAlerts();
+  renderDashboard();
+  renderExecutive();
+  renderPlansTable();
+  renderKanban();
+  renderReports();
+  updateStats();
+}
+
+// ============================================================
+// BANNERS / ALERTS
+// ============================================================
+function renderBanners() {
+  const el = document.getElementById('backupBanner');
+  if (!el) return;
+  let html = '';
+  if (corruptNotice) {
+    html += `<div class="banner danger"><span>Os dados salvos neste navegador estavam ilegíveis. Uma cópia do conteúdo original foi preservada (chaves <code>*_corrompido_*</code> do localStorage). Restaure por <strong>Planos → Backups</strong> ou importe seu último JSON.</span></div>`;
+  }
+  if (plans.length && !bannerSnoozed) {
+    let last = null;
+    try { last = localStorage.getItem(LS.lastExport); } catch (_) {}
+    const days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
+    if (days === null || days >= 7) {
+      const where = location.protocol === 'file:' ? ' Você abriu pelo arquivo (file://): abrir pelo localhost mostra outro conjunto de dados.' : '';
+      html += `<div class="banner"><span>${days === null ? 'Você ainda não exportou um backup.' : 'Último backup exportado há ' + days + ' dias.'} Os dados ficam apenas neste navegador.${where}</span><span style="display:flex;gap:8px"><button class="btn btn-primary" onclick="exportData()">Exportar agora</button><button class="btn btn-ghost" onclick="snoozeBanner()">Depois</button></span></div>`;
+    }
+  }
+  el.innerHTML = html;
+}
+function snoozeBanner() { bannerSnoozed = true; renderBanners(); }
+
+function renderAlerts() {
+  const el = document.getElementById('alertBar');
+  if (!el) return;
+  const open = plans.filter(p => p.status !== 'feito');
+  const overdue = open.filter(isOverdue).length;
+  const soon = open.filter(p => { const d = daysUntil(p); return d !== null && d >= 0 && d <= 3; }).length;
+  if (!overdue && !soon) { el.innerHTML = ''; return; }
+  const parts = [];
+  if (overdue) parts.push(`<strong>${overdue}</strong> ${overdue === 1 ? 'ação atrasada' : 'ações atrasadas'}`);
+  if (soon) parts.push(`<strong>${soon}</strong> ${soon === 1 ? 'vence' : 'vencem'} em até 3 dias`);
+  el.innerHTML = `<div class="banner ${overdue ? 'danger' : ''}"><span>⚠️ ${parts.join(' · ')}</span>${overdue ? '<button class="btn btn-ghost" onclick="showOverdue()">Ver atrasadas</button>' : ''}</div>`;
+}
+function showOverdue() {
+  clearFilters();
+  document.getElementById('filterStatus').value = 'atrasada';
+  showPage('plans');
+}
+
+// ============================================================
+// EXECUTIVE
+// ============================================================
+function strategicProgress(item) {
+  const target = Number(item.target || 0), base = Number(item.baseline || 0), current = Number(item.current || 0);
+  const span = target - base;
+  if (!span) return current >= target ? 100 : 0;
+  return Math.max(0, Math.min(100, Math.round(((current - base) / span) * 100)));
+}
+
+function computeHealth(p) {
+  const open = plans.filter(a => a.strategicId === p.id && a.status !== 'feito');
+  const overdue = open.filter(isOverdue).length;
+  const prog = strategicProgress(p);
+  let expected = null;
+  if (p.startDate && p.dueDate) {
+    const s = new Date(p.startDate + 'T00:00:00'), e = new Date(p.dueDate + 'T00:00:00');
+    if (e > s) expected = Math.max(0, Math.min(100, (Date.now() - s) / (e - s) * 100));
+  }
+  const planLate = p.dueDate && new Date(p.dueDate + 'T00:00:00') < todayMidnight() && prog < 100;
+  if (planLate) return { level: 'risk', reason: 'prazo do plano vencido com meta não atingida' };
+  if (open.length && overdue / open.length >= 0.3) return { level: 'risk', reason: overdue + ' de ' + open.length + ' ações abertas atrasadas' };
+  if (overdue > 0) return { level: 'attention', reason: overdue + ' ação(ões) atrasada(s)' };
+  if (expected !== null && prog < expected - 20) return { level: 'attention', reason: 'KPI em ' + prog + '% com ' + Math.round(expected) + '% do tempo decorrido' };
+  return { level: 'healthy', reason: '' };
+}
+
+function renderExecutive() {
+  const projectKeys = ['vind', 'yarden', 'corporativas', 'geral'];
+  document.getElementById('executiveChart').innerHTML = projectKeys.map(key => {
+    const items = plans.filter(p => p.empreendimento === key);
+    const pct = items.length ? Math.round(items.reduce((s, p) => s + Number(p.progress || (p.status === 'feito' ? 100 : 0)), 0) / items.length) : 0;
+    return `<div class="chart-bar" style="height:${Math.max(3, pct)}%" title="${esc(empreendimentos[key])}: ${pct}%"><span class="chart-value">${pct}%</span><span class="chart-label">${esc(empreendimentos[key].split(' ')[0])}</span></div>`;
+  }).join('');
+
+  // Owner workload
+  const byOwner = {};
+  plans.filter(p => p.status !== 'feito').forEach(p => {
+    const k = (p.owner || '').trim() || '(sem responsável)';
+    byOwner[k] = byOwner[k] || { open: 0, late: 0 };
+    byOwner[k].open++;
+    if (isOverdue(p)) byOwner[k].late++;
+  });
+  const owners = Object.entries(byOwner).sort((a, b) => b[1].open - a[1].open);
+  document.getElementById('ownerList').innerHTML = owners.length
+    ? owners.map(([name, v]) => `<div class="owner-row"><span style="color:var(--white)">${esc(name)}</span><span>${v.open} em aberto${v.late ? ` · <span class="overdue-text">${v.late} atrasada${v.late > 1 ? 's' : ''}</span>` : ''}</span></div>`).join('')
+    : '<div class="empty-state"><div class="empty-icon">✓</div><div class="empty-title">Nenhuma ação em aberto</div></div>';
+
+  // Action budget by project
+  const rows = projectKeys.map(key => {
+    const items = plans.filter(p => p.empreendimento === key);
+    return { key, planned: items.reduce((s, p) => s + Number(p.budget || 0), 0), actual: items.reduce((s, p) => s + Number(p.actualBudget || 0), 0) };
+  }).filter(r => r.planned || r.actual);
+  const tb = document.getElementById('budgetTable');
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="5" class="text-muted" style="text-align:center;padding:24px">Nenhuma ação com orçamento informado</td></tr>';
+  } else {
+    const tp = rows.reduce((s, r) => s + r.planned, 0), ta = rows.reduce((s, r) => s + r.actual, 0);
+    const line = (name, planned, actual, bold) => {
+      const use = planned ? Math.round(actual / planned * 100) : null;
+      const over = planned && actual > planned;
+      return `<tr style="${bold ? 'font-weight:700' : ''}"><td>${name}</td><td>${money(planned)}</td><td>${money(actual)}</td><td class="${planned - actual < 0 ? 'overdue-text' : ''}">${money(planned - actual)}</td><td class="${over ? 'overdue-text' : ''}">${use === null ? '-' : use + '%'}</td></tr>`;
+    };
+    tb.innerHTML = rows.map(r => line(esc(empreendimentos[r.key]), r.planned, r.actual, false)).join('') + line('Total', tp, ta, true);
+  }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const tbody = document.getElementById('dashboardTable');
+  const recent = [...plans].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
+  if (recent.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-muted text-center" style="padding:40px">Nenhuma ação cadastrada ainda</td></tr>';
+    return;
+  }
+  tbody.innerHTML = recent.map(p => `
+    <tr class="${isOverdue(p) ? 'row-overdue' : ''}">
+      <td><strong style="color:var(--white)">${esc(p.title)}</strong>${parentLine(p)}</td>
+      <td>${projName(p.empreendimento)}</td>
+      <td><span class="badge badge-neutral">${deptoName(p.depto)}</span></td>
+      <td>${priorityBadge(p)}</td>
+      <td>${statusBadge(p)}</td>
+      <td class="text-small ${isOverdue(p) ? 'overdue-text' : ''}">${formatDate(p.dueDate)}${isOverdue(p) ? ' ⚠' : ''}</td>
+    </tr>
+  `).join('');
+}
+
+function updateStats() {
+  const total = plans.length;
+  const done = plans.filter(p => p.status === 'feito').length;
+  const progress = plans.filter(p => p.status === 'fazendo').length;
+  const overdue = plans.filter(isOverdue).length;
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statProgress').textContent = progress;
+  document.getElementById('statOverdue').textContent = overdue;
+  document.getElementById('statDonePct').textContent = total > 0 ? Math.round((done / total) * 100) + '%' : '0%';
+  document.getElementById('totalPlans').textContent = total;
+
+  const comercial = plans.filter(p => p.depto === 'comercial' || p.depto === 'ambos').length;
+  const marketing = plans.filter(p => p.depto === 'marketing' || p.depto === 'ambos').length;
+  const both = plans.filter(p => p.depto === 'ambos').length;
+
+  document.getElementById('comercialCount').textContent = comercial + ' ações';
+  document.getElementById('marketingCount').textContent = marketing + ' ações';
+  document.getElementById('comercialBar').style.width = total > 0 ? (comercial / total * 100) + '%' : '0%';
+  document.getElementById('marketingBar').style.width = total > 0 ? (marketing / total * 100) + '%' : '0%';
+  document.getElementById('deptNote').textContent = both ? both + (both === 1 ? ' ação é' : ' ações são') + ' “Comercial + Marketing” e contam nos dois departamentos (por isso os percentuais somam mais de 100%).' : '';
+}
+
+// ============================================================
+// PLANS TABLE (filters + sorting)
+// ============================================================
+function populateOwnerFilters() {
+  const owners = [...new Set(plans.map(p => (p.owner || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  ['filterOwner', 'kanbanOwner'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const current = sel.value;
+    sel.innerHTML = '<option value="">Responsável</option>';
+    owners.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; sel.appendChild(opt); });
+    sel.value = owners.includes(current) ? current : '';
+  });
+}
+
+function sortBy(key) {
+  if (sortState.key === key) sortState.dir = -sortState.dir; else sortState = { key, dir: 1 };
+  renderPlansTable();
+}
+
+function comparePlans(a, b) {
+  const k = sortState.key;
+  let r = 0;
+  if (k === 'dueDate') {
+    if (!a.dueDate && !b.dueDate) r = 0; else if (!a.dueDate) return 1; else if (!b.dueDate) return -1; else r = a.dueDate.localeCompare(b.dueDate);
+  } else if (k === 'priority') r = (PRIORITY_ORDER[a.priority] ?? 9) - (PRIORITY_ORDER[b.priority] ?? 9);
+  else if (k === 'status') r = (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9);
+  else r = String(a[k] || '').localeCompare(String(b[k] || ''), 'pt-BR');
+  return r * sortState.dir;
+}
+
+function renderPlansTable() {
+  const tbody = document.getElementById('plansTable');
+  let filtered = [...plans];
+
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  if (search) {
+    filtered = filtered.filter(p =>
+      String(p.title || '').toLowerCase().includes(search) ||
+      String(p.description || '').toLowerCase().includes(search) ||
+      String(p.owner || '').toLowerCase().includes(search));
+  }
+  const depto = document.getElementById('filterDepto')?.value;
+  const status = document.getElementById('filterStatus')?.value;
+  const priority = document.getElementById('filterPriority')?.value;
+  const project = document.getElementById('filterProject')?.value;
+  const owner = document.getElementById('filterOwner')?.value;
+
+  if (depto) filtered = filtered.filter(p => p.depto === depto || p.depto === 'ambos');
+  if (status === 'atrasada') filtered = filtered.filter(isOverdue);
+  else if (status) filtered = filtered.filter(p => p.status === status);
+  if (priority) filtered = filtered.filter(p => p.priority === priority);
+  if (project) filtered = filtered.filter(p => p.empreendimento === project);
+  if (owner) filtered = filtered.filter(p => (p.owner || '').trim() === owner);
+
+  if (sortState.key) filtered.sort(comparePlans);
+  document.querySelectorAll('th.sortable').forEach(th => {
+    th.classList.toggle('sorted', th.dataset.sort === sortState.key);
+    th.classList.toggle('desc', th.dataset.sort === sortState.key && sortState.dir === -1);
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-muted" style="padding:60px; text-align:center">
+      <div class="empty-state" style="padding:20px">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">Nenhuma ação encontrada</div>
+        <div class="empty-text">Ajuste os filtros ou crie uma nova ação</div>
+      </div>
+    </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p => {
+    const late = isOverdue(p);
+    const id = esc(p.id);
+    return `
+    <tr class="${late ? 'row-overdue' : ''}">
+      <td>
+        <div style="font-weight:600; color:var(--white)">${esc(p.title)}</div>
+        ${parentLine(p)}
+        ${p.description ? `<div class="text-small text-muted" style="margin-top:4px">${esc(p.description.substring(0, 60))}${p.description.length > 60 ? '...' : ''}</div>` : ''}
+      </td>
+      <td>${projName(p.empreendimento)}</td>
+      <td><span class="badge badge-neutral">${deptoName(p.depto)}</span></td>
+      <td>${esc(p.owner || '-')}</td>
+      <td>${priorityBadge(p)}</td>
+      <td>${statusBadge(p)}</td>
+      <td class="text-small ${late ? 'overdue-text' : ''}">${formatDate(p.dueDate)}${late ? ' ⚠' : ''}</td>
+      <td>
+        <div class="actions-cell">
+          <button class="action-btn" onclick="viewPlan('${id}')" title="Ver detalhes">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </button>
+          <button class="action-btn" onclick="editPlan('${id}')" title="Editar">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          <button class="action-btn" onclick="duplicatePlan('${id}')" title="Duplicar">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+          <button class="action-btn delete" onclick="deletePlan('${id}')" title="Excluir">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterPlans() { renderPlansTable(); }
+
+function clearFilters() {
+  ['searchInput', 'filterDepto', 'filterStatus', 'filterPriority', 'filterProject', 'filterOwner'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  sortState = { key: null, dir: 1 };
+  renderPlansTable();
+}
+
+// ============================================================
+// KANBAN
+// ============================================================
+function renderKanban() {
+  const cols = { rascunho: [], afazer: [], fazendo: [], feito: [], pausado: [] };
+  let filtered = [...plans];
+  if (kanbanTab !== 'todos') filtered = filtered.filter(p => p.empreendimento === kanbanTab);
+  const kd = document.getElementById('kanbanDepto')?.value;
+  const ko = document.getElementById('kanbanOwner')?.value;
+  if (kd) filtered = filtered.filter(p => p.depto === kd || p.depto === 'ambos');
+  if (ko) filtered = filtered.filter(p => (p.owner || '').trim() === ko);
+
+  filtered.forEach(p => { if (cols[p.status]) cols[p.status].push(p); });
+
+  document.getElementById('countRascunho').textContent = cols.rascunho.length;
+  document.getElementById('countAfazer').textContent = cols.afazer.length;
+  document.getElementById('countFazendo').textContent = cols.fazendo.length;
+  document.getElementById('countFeito').textContent = cols.feito.length;
+  document.getElementById('countPausado').textContent = cols.pausado.length;
+
+  ['rascunho', 'afazer', 'fazendo', 'feito', 'pausado'].forEach(status => {
+    const col = document.getElementById('col' + status.charAt(0).toUpperCase() + status.slice(1));
+    if (cols[status].length === 0) {
+      col.innerHTML = `<div style="text-align:center; padding:30px; color:var(--gray-600); font-size:13px">Vazio</div>`;
+      return;
+    }
+    col.innerHTML = cols[status].map(p => {
+      const parent = parentOf(p);
+      const dep = parent
+        ? (parent.status === 'feito'
+          ? '<div style="display:inline-flex; align-items:center; gap:4px; background:var(--orange-muted); padding:2px 8px; border-radius:4px; margin-bottom:8px; font-size:10px; color:var(--orange); font-weight:700;">▶ Pronta</div>'
+          : '<div style="display:inline-flex; align-items:center; gap:4px; background:rgba(255,183,77,0.15); padding:2px 8px; border-radius:4px; margin-bottom:8px; font-size:10px; color:#FFB74D; font-weight:700;">⏳ Aguardando</div>')
+        : '';
+      const late = isOverdue(p);
+      const progress = Math.max(0, Math.min(100, Number(p.progress || (p.status === 'feito' ? 100 : 0))));
+      const id = esc(p.id);
+      const moveOptions = Object.keys(statusLabels).filter(s => s !== p.status).map(s => `<option value="${s}">${statusLabels[s]}</option>`).join('');
+      return `
+        <div class="kanban-card ${late ? 'card-overdue' : ''}" draggable="true" data-id="${id}"
+             ondragstart="dragStart(event)" ondragend="dragEnd(event)"
+             onclick="viewPlan('${id}')">
+          ${dep}
+          <div class="kanban-card-title">${esc(p.title)}</div>
+          <div class="text-small text-muted">${projName(p.empreendimento)} · ${esc(p.owner || '-')}</div>
+          <div class="mini-progress"><div style="width:${progress}%"></div></div>
+          <div class="kanban-card-meta">
+            <span class="kanban-card-tag">${esc(priorityLabels[p.priority] || p.priority)}</span>
+            <span class="kanban-card-date ${late ? 'overdue-text' : ''}">${late ? '⚠ ' : ''}${formatDate(p.dueDate)}</span>
+          </div>
+          <select class="kanban-move" onclick="event.stopPropagation()" onchange="moveFromSelect('${id}', this.value)">
+            <option value="">Mover para…</option>${moveOptions}
+          </select>
+        </div>`;
+    }).join('');
+  });
+}
+
+let draggedId = null;
+function dragStart(e) {
+  const card = e.currentTarget;
+  draggedId = card.dataset.id;
+  card.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  try { e.dataTransfer.setData('text/plain', draggedId); } catch (_) {}
+}
+function dragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('.kanban-cards.drop-target').forEach(c => c.classList.remove('drop-target'));
+  draggedId = null;
+}
+function moveFromSelect(id, status) {
+  if (status) updatePlanStatus(id, status);
+}
+
+function updatePlanStatus(id, status) {
+  const plan = plans.find(p => p.id === id);
+  if (!plan || plan.status === status) return;
+  if (!NOT_STARTED.includes(status) && !canStart(plan)) {
+    showToast('Esta ação depende da conclusão de outra ação', 'error');
+    renderKanban();
+    return;
+  }
+  const old = plan.status;
+  plan.status = status;
+  if (status === 'feito') {
+    plan.progress = 100;
+    (plan.tasks || []).forEach(t => { t.done = true; });
+  } else if (old === 'feito') {
+    plan.progress = Math.min(Number(plan.progress || 0), 99);
+  }
+  plan.updatedAt = nowISO();
+  logChange(plan, `Status: ${statusLabels[old] || old} → ${statusLabels[status]}`);
+  saveData();
+  renderAll();
+  showToast(`Ação movida para "${statusLabels[status]}"`, 'success');
+}
+
+// ============================================================
+// REPORTS
+// ============================================================
+function renderReports() {
+  const total = plans.length;
+  const done = plans.filter(p => p.status === 'feito').length;
+  const overdue = plans.filter(isOverdue).length;
+  const next7 = plans.filter(p => {
+    if (p.status === 'feito') return false;
+    const d = daysUntil(p);
+    return d !== null && d >= 0 && d <= 7;
+  }).length;
+
+  document.getElementById('reportOnTime').textContent = total - overdue;
+  document.getElementById('reportNext7').textContent = next7;
+
+  const timeline = document.getElementById('timelineContainer');
+  const upcoming = plans
+    .filter(p => p.status !== 'feito')
+    .sort((a, b) => {
+      if (!a.dueDate && !b.dueDate) return 0;
+      if (!a.dueDate) return 1;
+      if (!b.dueDate) return -1;
+      return a.dueDate.localeCompare(b.dueDate);
+    })
+    .slice(0, 10);
+
+  if (upcoming.length === 0) {
+    timeline.innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-title">Nenhuma ação com prazo próximo</div></div>`;
+    return;
+  }
+  timeline.innerHTML = upcoming.map(p => {
+    const late = isOverdue(p);
+    return `
+      <div class="timeline-item">
+        <div class="timeline-dot ${late ? 'pending' : 'progress'}"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">${esc(p.title)}</div>
+          <div class="timeline-desc">${projName(p.empreendimento)} • ${deptoName(p.depto)} • ${esc(p.owner || '-')}</div>
+          <div class="timeline-date" style="color:${late ? '#ff6b6b' : 'var(--gray-600)'}">
+            ${late ? '⚠️ ATRASADO — ' : ''}Prazo: ${formatDate(p.dueDate)}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ============================================================
+// STRATEGIC PLANS
+// ============================================================
+function saveStrategicPlan() {
+  const id = document.getElementById('strategicId').value;
+  const title = document.getElementById('strategicTitle').value.trim();
+  const objective = document.getElementById('strategicObjective').value.trim();
+  const sponsor = document.getElementById('strategicSponsor').value.trim();
+  const kpi = document.getElementById('strategicKpi').value.trim();
+  const target = document.getElementById('strategicTarget').value;
+  const dueDate = document.getElementById('strategicDue').value;
+  const startDate = document.getElementById('strategicStart').value;
+  if (!title || !objective || !sponsor || !kpi || target === '' || !dueDate) { showToast('Preencha os campos obrigatórios do plano estratégico', 'error'); return; }
+  if (startDate && startDate > dueDate) { showToast('A data de início não pode ser posterior ao prazo final', 'error'); return; }
+  const existing = strategicPlans.find(p => p.id === id);
+  const item = Object.assign({}, existing, {
+    id: id || newId('strategy'), title, objective, sponsor, kpi, target, dueDate, startDate,
+    project: document.getElementById('strategicProject').value,
+    unit: document.getElementById('strategicUnit').value.trim(),
+    baseline: document.getElementById('strategicBaseline').value || 0,
+    current: document.getElementById('strategicCurrent').value || 0,
+    budget: document.getElementById('strategicBudget').value || 0,
+    actual: document.getElementById('strategicActual').value || 0,
+    health: document.getElementById('strategicHealth').value,
+    risks: document.getElementById('strategicRisks').value.trim(),
+    decision: document.getElementById('strategicDecision').value.trim(),
+    createdAt: existing?.createdAt || nowISO(),
+    updatedAt: nowISO()
+  });
+  if (existing) strategicPlans[strategicPlans.findIndex(p => p.id === id)] = item; else strategicPlans.push(item);
+  saveData(); renderAll(); closeModal('strategicPlan'); showToast(existing ? 'Plano estratégico atualizado' : 'Plano estratégico criado', 'success');
+}
+
+function editStrategicPlan(id) {
+  const p = strategicPlans.find(item => item.id === id); if (!p) return;
+  const set = (field, v) => { document.getElementById(field).value = v; };
+  set('strategicId', p.id); set('strategicTitle', p.title); set('strategicObjective', p.objective); set('strategicSponsor', p.sponsor);
+  set('strategicKpi', p.kpi); set('strategicTarget', p.target); set('strategicDue', p.dueDate); set('strategicStart', p.startDate || '');
+  set('strategicProject', p.project); set('strategicUnit', p.unit || ''); set('strategicBaseline', p.baseline || '');
+  set('strategicCurrent', p.current || ''); set('strategicBudget', p.budget || ''); set('strategicActual', p.actual || '');
+  set('strategicHealth', p.health || 'healthy'); set('strategicRisks', p.risks || ''); set('strategicDecision', p.decision || '');
+  document.getElementById('strategicDeleteBtn').classList.remove('hidden');
+  document.getElementById('modalStrategicPlan').classList.add('active');
+}
+
+function deleteStrategicPlan() {
+  const id = document.getElementById('strategicId').value;
+  const p = strategicPlans.find(x => x.id === id); if (!p) return;
+  const linked = plans.filter(a => a.strategicId === id).length;
+  if (!confirm(`Excluir o plano estratégico "${p.title}"?` + (linked ? `\n\n${linked} ação(ões) vinculada(s) NÃO serão apagadas; apenas ficarão sem plano estratégico.` : ''))) return;
+  takeSnapshot('Antes de excluir plano estratégico', true);
+  const removed = p, idx = strategicPlans.indexOf(p);
+  const unlinked = plans.filter(a => a.strategicId === id);
+  unlinked.forEach(a => { a.strategicId = null; });
+  strategicPlans = strategicPlans.filter(x => x.id !== id);
+  saveData(); renderAll(); closeModal('strategicPlan');
+  showToast('Plano estratégico excluído', 'success', {
+    label: 'Desfazer', fn: () => {
+      strategicPlans.splice(Math.min(idx, strategicPlans.length), 0, removed);
+      unlinked.forEach(a => { if (plans.includes(a)) a.strategicId = id; });
+      saveData(); renderAll(); showToast('Exclusão desfeita', 'success');
+    }
+  }, 8000);
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openModal(type) {
+  if (type === 'newPlan') {
+    document.getElementById('modalTitle').textContent = 'Novo Plano de Ação';
+    document.getElementById('planDeleteBtn').classList.add('hidden');
+    document.getElementById('planForm').reset();
+    document.getElementById('planId').value = '';
+    document.getElementById('planStatus').value = 'afazer';
+    document.getElementById('planPriority').value = 'media';
+    document.getElementById('planProgress').value = 0;
+    populateStrategicSelect('');
+    populateParentSelect('', null);
+    document.getElementById('modalPlan').classList.add('active');
+  }
+  if (type === 'newStrategicPlan') {
+    document.getElementById('strategicForm').reset();
+    document.getElementById('strategicId').value = '';
+    document.getElementById('strategicHealth').value = 'healthy';
+    document.getElementById('strategicDeleteBtn').classList.add('hidden');
+    document.getElementById('modalStrategicPlan').classList.add('active');
+  }
+}
+
+function closeModal(type) {
+  document.getElementById('modal' + type.charAt(0).toUpperCase() + type.slice(1)).classList.remove('active');
+}
+
+// ============================================================
+// PLANS: SAVE / EDIT / DUPLICATE / DELETE
+// ============================================================
+function getDescendants(id) {
+  const out = new Set(), stack = [id];
+  while (stack.length) {
+    const cur = stack.pop();
+    plans.forEach(p => { if (p.parent === cur && !out.has(p.id)) { out.add(p.id); stack.push(p.id); } });
+  }
+  return out;
+}
+
+function savePlan() {
+  const id = document.getElementById('planId').value;
+  const title = document.getElementById('planTitle').value.trim();
+  const empreendimento = document.getElementById('planEmpreendimento').value;
+  const depto = document.getElementById('planDepto').value;
+  const owner = document.getElementById('planOwner').value.trim();
+  const dueDate = document.getElementById('planDueDate').value;
+  const startDate = document.getElementById('planStartDate').value;
+  const status = document.getElementById('planStatus').value;
+
+  if (!title || !empreendimento || !depto || !owner || !dueDate) {
+    showToast('Preencha todos os campos obrigatórios', 'error');
+    return;
+  }
+  if (startDate && startDate > dueDate) { showToast('A data de início não pode ser posterior ao prazo final', 'error'); return; }
+  const selectedParent = document.getElementById('planParent').value || null;
+  if (selectedParent && id && (selectedParent === id || getDescendants(id).has(selectedParent))) {
+    showToast('Vínculo inválido: uma ação não pode depender dela mesma ou de uma ação que depende dela', 'error');
+    return;
+  }
+  if (selectedParent && !NOT_STARTED.includes(status)) {
+    const parent = plans.find(p => p.id === selectedParent);
+    if (parent && parent.status !== 'feito') { showToast('Conclua a ação vinculada antes de iniciar esta ação', 'error'); return; }
+  }
+
+  const existing = id ? plans.find(p => p.id === id) : null;
+
+  // Keep subtask id/done state by matching on title (robust to reordering/insertion).
+  const oldTasks = (existing?.tasks || []).map(t => ({ ...t, used: false }));
+  const tasks = document.getElementById('planTasks').value.split('\n').map(x => x.trim()).filter(Boolean).map((taskTitle, index) => {
+    const match = oldTasks.find(t => !t.used && t.title.trim().toLowerCase() === taskTitle.toLowerCase());
+    if (match) { match.used = true; return { id: match.id, title: taskTitle, done: !!match.done }; }
+    return { id: newId('task') + '_' + index, title: taskTitle, done: false };
+  });
+
+  const fields = {
+    title,
+    description: document.getElementById('planDesc').value.trim(),
+    empreendimento, depto, owner,
+    priority: document.getElementById('planPriority').value,
+    status, dueDate, startDate,
+    budget: document.getElementById('planBudget').value || '',
+    actualBudget: document.getElementById('planActualBudget').value || '',
+    progress: status === 'feito' ? 100 : Math.max(0, Math.min(100, Number(document.getElementById('planProgress').value || 0))),
+    risks: document.getElementById('planRisks').value.trim(),
+    blocker: document.getElementById('planBlocker').value.trim(),
+    strategicId: document.getElementById('planStrategic').value || null,
+    tasks,
+    notes: document.getElementById('planNotes').value.trim(),
+    parent: selectedParent,
+    updatedAt: nowISO()
+  };
+
+  if (existing) {
+    const changes = [];
+    if (existing.status !== status) changes.push(`Status: ${statusLabels[existing.status] || existing.status} → ${statusLabels[status]}`);
+    if (existing.dueDate !== dueDate) changes.push(`Prazo: ${formatDate(existing.dueDate)} → ${formatDate(dueDate)}`);
+    if ((existing.owner || '') !== owner) changes.push(`Responsável: ${existing.owner || '-'} → ${owner}`);
+    if (existing.priority !== fields.priority) changes.push(`Prioridade: ${priorityLabels[existing.priority] || existing.priority} → ${priorityLabels[fields.priority]}`);
+    const plan = Object.assign({}, existing, fields);
+    changes.forEach(c => logChange(plan, c));
+    if (!changes.length) logChange(plan, 'Ação editada');
+    plans[plans.findIndex(p => p.id === id)] = plan;
+    showToast('Plano atualizado com sucesso!', 'success');
+  } else {
+    const plan = Object.assign({ id: newId('plan'), createdAt: nowISO() }, fields);
+    logChange(plan, 'Ação criada');
+    plans.push(plan);
+    showToast('Plano criado com sucesso!', 'success');
+  }
+
+  saveData();
+  renderAll();
+  closeModal('plan');
+}
+
+function editPlan(id) {
+  const plan = plans.find(p => p.id === id);
+  if (!plan) return;
+  const set = (field, v) => { document.getElementById(field).value = v; };
+
+  populateStrategicSelect(plan.strategicId || '');
+  populateParentSelect(plan.id, plan.parent);
+
+  document.getElementById('modalTitle').textContent = 'Editar Plano de Ação';
+  document.getElementById('planDeleteBtn').classList.remove('hidden');
+  set('planId', plan.id); set('planTitle', plan.title); set('planDesc', plan.description || '');
+  set('planEmpreendimento', plan.empreendimento); set('planDepto', plan.depto); set('planOwner', plan.owner || '');
+  set('planPriority', plan.priority); set('planStatus', plan.status); set('planDueDate', plan.dueDate || '');
+  set('planStartDate', plan.startDate || ''); set('planBudget', plan.budget || ''); set('planActualBudget', plan.actualBudget || '');
+  set('planProgress', plan.progress ?? (plan.status === 'feito' ? 100 : 0));
+  set('planRisks', plan.risks || ''); set('planBlocker', plan.blocker || '');
+  set('planTasks', (plan.tasks || []).map(t => t.title).join('\n'));
+  set('planNotes', plan.notes || '');
+  set('planStrategic', plan.strategicId || '');
+  set('planParent', plan.parent || '');
+  document.getElementById('modalPlan').classList.add('active');
+}
+
+function populateStrategicSelect(selected) {
+  const select = document.getElementById('planStrategic');
+  select.innerHTML = '<option value="">Ação operacional sem plano vinculado</option>';
+  strategicPlans.forEach(p => { const option = document.createElement('option'); option.value = p.id; option.textContent = p.title; select.appendChild(option); });
+  if (selected && !strategicPlans.some(p => p.id === selected)) {
+    const option = document.createElement('option'); option.value = selected; option.textContent = '(plano estratégico removido)'; select.appendChild(option);
+  }
+  select.value = selected || '';
+}
+
+// Every other action can be a dependency (including already-completed ones),
+// except itself and anything that depends on it (would create a cycle).
+function populateParentSelect(currentId, selectedParent) {
+  const select = document.getElementById('planParent');
+  select.innerHTML = '<option value="">Nenhuma (ação independente)</option>';
+  const blocked = currentId ? new Set([currentId, ...getDescendants(currentId)]) : new Set();
+  plans.filter(p => !blocked.has(p.id)).forEach(p => {
+    const option = document.createElement('option');
+    option.value = p.id;
+    option.textContent = p.title + (p.status === 'feito' ? ' (concluída)' : '');
+    select.appendChild(option);
+  });
+  if (selectedParent && !plans.some(p => p.id === selectedParent)) {
+    const option = document.createElement('option');
+    option.value = selectedParent; option.textContent = '(ação vinculada não encontrada)';
+    select.appendChild(option);
+  }
+  select.value = selectedParent || '';
+}
+
+function getLinkedActions(planId) { return plans.filter(p => p.parent === planId); }
+
+// An action can start unless it depends on an existing action that is not done yet.
+function canStart(plan) {
+  const parent = parentOf(plan);
+  if (!plan.parent || !parent) return true;
+  return parent.status === 'feito';
+}
+
+function duplicatePlan(id) {
+  const src = plans.find(p => p.id === id);
+  if (!src) return;
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = newId('plan');
+  copy.title = src.title + ' (cópia)';
+  copy.status = 'afazer';
+  copy.progress = 0;
+  copy.tasks = (src.tasks || []).map((t, i) => ({ id: newId('task') + '_' + i, title: t.title, done: false }));
+  copy.createdAt = nowISO();
+  copy.updatedAt = copy.createdAt;
+  copy.history = [];
+  logChange(copy, 'Duplicada de "' + src.title + '"');
+  plans.push(copy);
+  saveData(); renderAll();
+  showToast('Ação duplicada — ajuste os dados e salve', 'success');
+  editPlan(copy.id);
+}
+
+function deletePlanFromForm() {
+  const id = document.getElementById('planId').value;
+  if (!id) return;
+  closeModal('plan');
+  deletePlan(id);
+}
+
+function deletePlan(id) {
+  const idx = plans.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  const children = getLinkedActions(id);
+  const msg = 'Tem certeza que deseja excluir esta ação?' + (children.length
+    ? `\n\n${children.length} ação(ões) dependem dela (${children.slice(0, 3).map(c => c.title).join(', ')}${children.length > 3 ? '...' : ''}). Elas NÃO serão apagadas; apenas ficarão sem vínculo.`
+    : '');
+  if (!confirm(msg)) return;
+  const removed = plans[idx];
+  takeSnapshot('Antes de excluir ação', true);
+  children.forEach(c => { c.parent = null; logChange(c, 'Vínculo removido: ação "' + removed.title + '" foi excluída'); });
+  plans.splice(idx, 1);
+  saveData();
+  renderAll();
+  showToast('Ação excluída', 'success', {
+    label: 'Desfazer', fn: () => {
+      plans.splice(Math.min(idx, plans.length), 0, removed);
+      children.forEach(c => { if (plans.includes(c)) c.parent = id; });
+      saveData(); renderAll(); showToast('Exclusão desfeita', 'success');
+    }
+  }, 8000);
+}
+
+function toggleTask(planId, taskId) {
+  const plan = plans.find(p => p.id === planId); if (!plan) return;
+  const task = (plan.tasks || []).find(t => t.id === taskId); if (!task) return;
+  task.done = !task.done;
+  const tasks = plan.tasks || [];
+  plan.progress = tasks.length ? Math.round(tasks.filter(t => t.done).length / tasks.length * 100) : plan.progress;
+  if (plan.progress === 100 && plan.status !== 'feito' && canStart(plan)) { plan.status = 'feito'; logChange(plan, 'Concluída ao finalizar todas as subtarefas'); }
+  if (plan.progress < 100 && plan.status === 'feito') { plan.status = 'fazendo'; logChange(plan, 'Reaberta: subtarefa desmarcada'); }
+  plan.updatedAt = nowISO();
+  saveData(); renderAll(); viewPlan(planId);
+}
+
+function viewPlan(id) {
+  const plan = plans.find(p => p.id === id);
+  if (!plan) return;
+  const late = isOverdue(plan);
+  const label = t => `<strong class="text-small text-muted" style="text-transform:uppercase; letter-spacing:1px">${t}</strong>`;
+  const children = getLinkedActions(plan.id);
+  const parent = parentOf(plan);
+  const history = (plan.history || []).slice().reverse();
+
+  document.getElementById('viewContent').innerHTML = `
+    <div style="margin-bottom:24px">
+      <h3 style="font-size:24px; font-weight:700; color:var(--white); margin-bottom:12px">${esc(plan.title)}</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        ${statusBadge(plan)}
+        ${priorityBadge(plan)}
+        <span class="badge badge-neutral">${deptoName(plan.depto)}</span>
+        ${late ? '<span class="badge badge-danger">Atrasada</span>' : ''}
+      </div>
+    </div>
+    ${plan.description ? `<div style="margin-bottom:20px">${label('DESCRIÇÃO')}<p style="margin-top:8px; color:var(--gray-300)">${esc(plan.description)}</p></div>` : ''}
+    ${plan.strategicId ? (() => { const s = strategicPlans.find(x => x.id === plan.strategicId); return s ? `<div style="margin-bottom:20px" class="warning-box"><strong>PLANO ESTRATÉGICO:</strong> ${esc(s.title)}<br><span class="text-small">${esc(s.kpi)}: ${Number(s.current || 0)}/${Number(s.target || 0)} ${esc(s.unit || '')}</span></div>` : ''; })() : ''}
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px">
+      <div>${label('EMPREENDIMENTO')}<p style="margin-top:8px; color:var(--white)">${projName(plan.empreendimento)}</p></div>
+      <div>${label('RESPONSÁVEL')}<p style="margin-top:8px; color:var(--white)">${esc(plan.owner || '-')}</p></div>
+      <div>${label('PRAZO FINAL')}<p class="${late ? 'overdue-text' : ''}" style="margin-top:8px; color:${late ? '#ff6b6b' : 'var(--white)'}">${formatDate(plan.dueDate)} ${late ? '⚠️ ATRASADO' : ''}</p></div>
+      <div>${label('DATA DE INÍCIO')}<p style="margin-top:8px; color:var(--white)">${plan.startDate ? formatDate(plan.startDate) : '-'}</p></div>
+      <div>${label('ORÇAMENTO')}<p style="margin-top:8px; color:var(--white)">${plan.budget ? 'R$ ' + Number(plan.budget).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '-'}</p></div>
+      <div>${label('CUSTO REALIZADO')}<p style="margin-top:8px; color:var(--white)">${plan.actualBudget ? 'R$ ' + Number(plan.actualBudget).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '-'}</p></div>
+      <div>${label('AVANÇO')}<p style="margin-top:8px; color:var(--white)">${Number(plan.progress || (plan.status === 'feito' ? 100 : 0))}%</p></div>
+    </div>
+    ${plan.notes ? `<div style="margin-top:20px">${label('OBSERVAÇÕES')}<p style="margin-top:8px; padding:16px; background:var(--gray-900); border-radius:var(--radius); color:var(--gray-300)">${esc(plan.notes)}</p></div>` : ''}
+    ${(plan.risks || plan.blocker) ? `<div style="margin-top:20px">${label('GOVERNANÇA')}${plan.risks ? `<p class="warning-box" style="margin-top:8px"><strong>Riscos:</strong> ${esc(plan.risks)}</p>` : ''}${plan.blocker ? `<p class="warning-box" style="margin-top:8px"><strong>Decisão / bloqueio:</strong> ${esc(plan.blocker)}</p>` : ''}</div>` : ''}
+    ${(plan.tasks || []).length ? `<div style="margin-top:20px">${label('SUBTAREFAS')}<div class="task-list">${plan.tasks.map(t => `<label class="task-item ${t.done ? 'done' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(plan.id)}','${esc(t.id)}')"><span>${esc(t.title)}</span></label>`).join('')}</div></div>` : ''}
+
+    <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--gray-800)">
+      <strong class="text-small text-muted" style="text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:12px">VINCULAÇÕES</strong>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="background:var(--gray-900); border-radius:var(--radius); padding:16px;">
+          <div class="text-small text-muted" style="margin-bottom:8px">📌 DEPENDE DE</div>
+          ${plan.parent ? (parent
+            ? `<div style="color:var(--white); font-weight:600">${esc(parent.title)}</div><div class="text-small" style="margin-top:4px">${statusBadge(parent)}</div>`
+            : '<div class="text-small text-muted">Ação vinculada não encontrada</div>')
+            : '<div class="text-small text-muted">Nenhuma (ação independente)</div>'}
+        </div>
+        <div style="background:var(--gray-900); border-radius:var(--radius); padding:16px;">
+          <div class="text-small text-muted" style="margin-bottom:8px">🔗 REFLETE EM</div>
+          ${children.length ? children.map(child => `<div style="margin-bottom:8px; display:flex; align-items:center; gap:8px;"><span style="color:var(--white); font-weight:600">${esc(child.title)}</span>${statusBadge(child)}</div>`).join('') : '<div class="text-small text-muted">Nenhuma ação vinculada</div>'}
+        </div>
+      </div>
+    </div>
+
+    ${history.length ? `<div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--gray-800)">${label('HISTÓRICO')}<div class="history-list">${history.map(h => `<div>${new Date(h.at).toLocaleString('pt-BR')} — ${esc(h.text)}</div>`).join('')}</div></div>` : ''}
+
+    <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--gray-800); font-size:12px; color:var(--gray-600)">
+      Criado em: ${plan.createdAt ? new Date(plan.createdAt).toLocaleDateString('pt-BR') : '-'} | Atualizado: ${plan.updatedAt ? new Date(plan.updatedAt).toLocaleDateString('pt-BR') : '-'}
+    </div>
+  `;
+
+  document.getElementById('viewEditBtn').onclick = () => { closeModal('view'); editPlan(id); };
+  document.getElementById('viewDeleteBtn').onclick = () => { closeModal('view'); deletePlan(id); };
+  document.getElementById('modalView').classList.add('active');
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(page) {
+  document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page-' + page).classList.remove('hidden');
+  document.querySelectorAll('.sidebar-link').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  if (page === 'kanban') renderKanban();
+  if (page === 'dashboard') { renderExecutive(); renderReports(); }
+  if (page === 'plans') renderPlansTable();
+}
+
+function switchKanbanTab(tab, button) {
+  kanbanTab = tab;
+  document.querySelectorAll('#kanbanTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  renderKanban();
+}
+
+// ============================================================
+// EXPORT / IMPORT / BACKUPS
+// ============================================================
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportData() {
+  const data = JSON.stringify({ version: 3, exportedAt: nowISO(), actions: plans, strategicPlans }, null, 2);
+  downloadFile('trifold_planos_acao.json', data, 'application/json');
+  try { localStorage.setItem(LS.lastExport, nowISO()); } catch (_) {}
+  renderBanners();
+  showToast('Dados exportados!', 'success');
+}
+
+function exportCSV() {
+  const cols = ['Ação', 'Descrição', 'Empreendimento', 'Departamento', 'Responsável', 'Prioridade', 'Status', 'Início', 'Prazo', 'Avanço (%)', 'Orçamento', 'Realizado', 'Depende de', 'Plano estratégico', 'Riscos', 'Bloqueio/decisão', 'Subtarefas', 'Observações'];
+  const cell = v => {
+    let t = v == null ? '' : String(v).replace(/\r?\n/g, ' | ');
+    if (/^[=+\-@]/.test(t)) t = "'" + t;
+    return '"' + t.replace(/"/g, '""') + '"';
+  };
+  const rows = plans.map(p => [
+    p.title, p.description, empreendimentos[p.empreendimento] || p.empreendimento, deptos[p.depto] || p.depto, p.owner,
+    priorityLabels[p.priority] || p.priority, statusLabels[p.status] || p.status, p.startDate, p.dueDate, p.progress,
+    p.budget, p.actualBudget, parentOf(p)?.title || '', strategicPlans.find(s => s.id === p.strategicId)?.title || '',
+    p.risks, p.blocker, (p.tasks || []).map(t => (t.done ? '[x] ' : '[ ] ') + t.title).join(' | '), p.notes
+  ].map(cell).join(';'));
+  downloadFile('trifold_planos_acao.csv', '﻿' + [cols.map(cell).join(';')].concat(rows).join('\r\n'), 'text/csv;charset=utf-8');
+  showToast('CSV exportado!', 'success');
+}
+
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onerror = () => showToast('Não foi possível ler o arquivo', 'error');
+    reader.onload = (ev) => {
+      let data;
+      try { data = JSON.parse(ev.target.result); }
+      catch { showToast('Arquivo inválido: o conteúdo não é um JSON válido', 'error'); return; }
+
+      const rawActions = Array.isArray(data) ? data : (data && Array.isArray(data.actions) ? data.actions : null);
+      const rawStrategic = data && !Array.isArray(data) && Array.isArray(data.strategicPlans) ? data.strategicPlans : [];
+      if (!rawActions && !rawStrategic.length) { showToast('Formato não reconhecido: esperado um backup exportado por este sistema', 'error'); return; }
+
+      const validAction = a => a && typeof a === 'object' && typeof a.title === 'string' && a.title.trim();
+      const validStrategic = s => s && typeof s === 'object' && typeof s.title === 'string' && s.title.trim();
+      const actions = (rawActions || []).filter(validAction);
+      const strategic = rawStrategic.filter(validStrategic);
+      const skipped = (rawActions || []).length - actions.length + rawStrategic.length - strategic.length;
+      if (!actions.length && !strategic.length) { showToast('Nenhum item válido encontrado no arquivo', 'error'); return; }
+
+      const msg = `Importar ${actions.length} ação(ões) e ${strategic.length} plano(s) estratégico(s)?\n\n` +
+        `Seus dados atuais serão MANTIDOS: itens com o mesmo ID só são atualizados se o do arquivo for mais recente; os demais são adicionados.` +
+        (skipped ? `\n${skipped} item(ns) inválido(s) serão ignorados.` : '') +
+        `\n\nUm backup automático será criado antes.`;
+      if (!confirm(msg)) return;
+
+      takeSnapshot('Antes de importar arquivo', true);
+
+      // Make ids safe for use in markup, remapping references consistently.
+      const safe = /^[A-Za-z0-9_.-]+$/;
+      const planMap = {}, stratMap = {};
+      actions.forEach(a => { if (!a.id || !safe.test(String(a.id))) { const nid = newId('plan'); planMap[a.id] = nid; a.id = nid; } a.id = String(a.id); });
+      strategic.forEach(s => { if (!s.id || !safe.test(String(s.id))) { const nid = newId('strategy'); stratMap[s.id] = nid; s.id = nid; } s.id = String(s.id); });
+      actions.forEach(a => {
+        if (a.parent && planMap[a.parent]) a.parent = planMap[a.parent];
+        if (a.strategicId && stratMap[a.strategicId]) a.strategicId = stratMap[a.strategicId];
+        if (!Array.isArray(a.tasks)) a.tasks = [];
+        a.tasks = a.tasks.filter(t => t && typeof t.title === 'string').map((t, i) => ({ id: safe.test(String(t.id || '')) ? String(t.id) : newId('task') + '_' + i, title: t.title, done: !!t.done }));
+        if (!(a.status in statusLabels)) a.status = 'afazer';
+        if (!(a.priority in priorityLabels)) a.priority = 'media';
+        if (!a.createdAt) a.createdAt = nowISO();
+        if (!a.updatedAt) a.updatedAt = a.createdAt;
+      });
+
+      const stats = { added: 0, updated: 0, kept: 0 };
+      const merge = (current, incoming) => {
+        const list = [...current];
+        incoming.forEach(item => {
+          const i = list.findIndex(x => x.id === item.id);
+          if (i < 0) { list.push(item); stats.added++; }
+          else if (String(item.updatedAt || '') >= String(list[i].updatedAt || '')) { list[i] = item; stats.updated++; }
+          else stats.kept++;
+        });
+        return list;
+      };
+      plans = merge(plans, actions);
+      strategicPlans = merge(strategicPlans, strategic);
+      saveData();
+      renderAll();
+      showToast(`Importação concluída: ${stats.added} nova(s), ${stats.updated} atualizada(s)` + (stats.kept ? `, ${stats.kept} mantida(s) (as suas eram mais recentes)` : ''), 'success');
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function readSnapshots() {
+  try { const s = JSON.parse(localStorage.getItem(LS.snaps) || '[]'); return Array.isArray(s) ? s : []; } catch (_) { return []; }
+}
+
+function openBackups() {
+  const snaps = readSnapshots();
+  const el = document.getElementById('backupList');
+  el.innerHTML = snaps.length
+    ? snaps.map((s, i) => `<div class="backup-row"><div><strong style="color:var(--white)">${new Date(s.at).toLocaleString('pt-BR')}</strong><div class="text-small text-muted">${esc(s.reason)} · ${(s.plans || []).length} ações · ${(s.strategicPlans || []).length} planos estratégicos</div></div><button class="btn btn-sm btn-ghost" onclick="restoreBackup(${i})">Restaurar</button></div>`).join('')
+    : '<div class="text-muted text-small">Nenhum backup automático ainda.</div>';
+  document.getElementById('modalBackups').classList.add('active');
+}
+
+function restoreBackup(i) {
+  const snap = readSnapshots()[i];
+  if (!snap) return;
+  if (!confirm(`Restaurar o backup de ${new Date(snap.at).toLocaleString('pt-BR')}?\n\nO estado atual será salvo como novo backup antes de restaurar.`)) return;
+  const restoredPlans = JSON.parse(JSON.stringify(snap.plans || []));
+  const restoredStrategic = JSON.parse(JSON.stringify(snap.strategicPlans || []));
+  takeSnapshot('Antes de restaurar backup', true);
+  plans = restoredPlans;
+  strategicPlans = restoredStrategic;
+  plans.forEach(p => { if (!Array.isArray(p.tasks)) p.tasks = []; });
+  saveData();
+  renderAll();
+  closeModal('backups');
+  showToast('Backup restaurado', 'success');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(message, type = 'success', action, duration) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  const icon = document.createElement('span');
+  icon.textContent = type === 'success' ? '✓' : type === 'error' ? '✕' : '!';
+  const text = document.createElement('span');
+  text.textContent = ' ' + message;
+  toast.append(icon, text);
+  if (action) {
+    const btn = document.createElement('button');
+    btn.className = 'toast-action';
+    btn.textContent = action.label;
+    btn.onclick = () => { toast.remove(); action.fn(); };
+    toast.appendChild(btn);
+  }
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), duration || 3500);
+}
+
+
+// ============================================================
+// CLICK RIPPLE (decorative; skipped when the user prefers reduced motion)
+// ============================================================
+document.addEventListener('pointerdown', (e) => {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = e.target.closest && e.target.closest('.btn, .btn-contact, .sidebar-link, .action-btn, .modal-close');
+  if (!el || el.disabled) return;
+  const r = el.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 2.2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
+  ripple.style.top = (e.clientY - r.top - size / 2) + 'px';
+  el.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove());
+  setTimeout(() => ripple.remove(), 1000);
+});
+
+// ============================================================
+// KEYBOARD
+// ============================================================
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+  }
+});
+</script>
+
+</body>
+</html>
