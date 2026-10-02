@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SEM LOGIN, por decisão do Joabe: quem tem o endereço da página lê e grava.
+    // Só as coleções do plano são liberadas; qualquer outra coisa continua fechada.
+    // Para voltar a exigir login, troque `true` por uma checagem de e-mail (ver histórico no GitHub).
+    match /plans/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().size() < 80;
+      allow delete: if true;
+    }
+    match /strategic/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().size() < 80;
+      allow delete: if true;
+    }
+  }
+}

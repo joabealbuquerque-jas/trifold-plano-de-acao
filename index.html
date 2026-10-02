@@ -920,6 +920,13 @@ tr:hover td {
 
 /* UTILITY */
 .hidden { display: none !important; }
+
+/* Nuvem: indicador de salvamento */
+.header-right { display: flex; align-items: center; gap: 14px; }
+.sync-status { font-size: 12px; letter-spacing: 0.3px; color: var(--gray-400); white-space: nowrap; }
+.sync-status.ok { color: #6fcf97; }
+.sync-status.err { color: #ff6b6b; }
+@media (max-width: 640px) { .sync-status { display: none; } }
 .text-muted { color: var(--gray-500); }
 .text-small { font-size: 13px; }
 .mt-32 { margin-top: 32px; }
@@ -1497,8 +1504,12 @@ tr.row-overdue:hover td:first-child, tr.row-overdue td:first-child { box-shadow:
           </svg>
      </div>
   </a>
-  <button class="btn-contact" onclick="openModal('newPlan')">+ Novo Plano</button>
+  <div class="header-right">
+    <span class="sync-status" id="syncStatus" role="status" aria-live="polite"></span>
+    <button class="btn-contact" onclick="openModal('newPlan')">+ Novo Plano</button>
+  </div>
 </header>
+
 
 <div class="app-layout">
   <!-- SIDEBAR -->
@@ -2032,6 +2043,7 @@ function saveData() {
     return false;
   }
   takeSnapshot('Alteração automática');
+  if (window.cloudPush) window.cloudPush();
   return true;
 }
 
@@ -2172,7 +2184,7 @@ function renderBanners() {
   if (corruptNotice) {
     html += `<div class="banner danger"><span>Os dados salvos neste navegador estavam ilegíveis. Uma cópia do conteúdo original foi preservada (chaves <code>*_corrompido_*</code> do localStorage). Restaure por <strong>Planos → Backups</strong> ou importe seu último JSON.</span></div>`;
   }
-  if (plans.length && !bannerSnoozed) {
+  if (plans.length && !bannerSnoozed && !window.cloudReady) {
     let last = null;
     try { last = localStorage.getItem(LS.lastExport); } catch (_) {}
     const days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
@@ -3156,6 +3168,175 @@ document.addEventListener('keydown', (e) => {
     document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
   }
 });
+</script>
+
+<script type="module">
+// ============================================================
+// NUVEM (Firebase): salva sozinho a cada alteração e sincroniza entre pessoas/aparelhos.
+// O localStorage continua como cópia local; a nuvem é a fonte compartilhada.
+// ============================================================
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import { getFirestore, collection, doc, onSnapshot, writeBatch }
+  from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyA9khPRavyhSk0XOmEfOBLxsBP5SkS_63c',
+  authDomain: 'trifold-plano-acao.firebaseapp.com',
+  projectId: 'trifold-plano-acao',
+  storageBucket: 'trifold-plano-acao.firebasestorage.app',
+  messagingSenderId: '292581889455',
+  appId: '1:292581889455:web:296e601cda5f5f98e48b5a'
+});
+const db = getFirestore(app);
+
+// Cada lista vira uma coleção; cada item, um documento (id do item = id do documento).
+const COLS = {
+  plans:     { ls: LS.plans, get: () => plans,          set: v => { plans = v; plans.forEach(p => { if (!Array.isArray(p.tasks)) p.tasks = []; }); } },
+  strategic: { ls: LS.strat, get: () => strategicPlans, set: v => { strategicPlans = v; } }
+};
+const known = { plans: new Map(), strategic: new Map() };   // id -> texto do que está na nuvem
+const firstDone = { plans: false, strategic: false };
+let ready = false, unsubs = [], timer = null, flushing = false, again = false;
+
+const $ = id => document.getElementById(id);
+function setStatus(text, cls) { const el = $('syncStatus'); if (el) { el.textContent = text; el.className = 'sync-status' + (cls ? ' ' + cls : ''); } }
+function stable(v) {
+  if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+  return JSON.stringify(v);
+}
+const stamp = x => String((x && x.updatedAt) || '');
+function saveLocal(name) { try { localStorage.setItem(COLS[name].ls, JSON.stringify(COLS[name].get())); } catch (_) {} }
+
+function applyCloud(name, snap) {
+  const c = COLS[name];
+  const first = !firstDone[name];
+  let list = c.get().slice();
+  let changed = false;
+
+  if (first) {
+    // Primeira leitura: junta o que já existe neste navegador com o que está na nuvem (vence o mais recente).
+    const byId = new Map(list.map(x => [x.id, x]));
+    snap.docs.forEach(d => {
+      const r = d.data(); r.id = d.id;
+      const l = byId.get(d.id);
+      if (!l || stamp(r) >= stamp(l)) { byId.set(d.id, r); }
+      known[name].set(d.id, stable(r));
+    });
+    list = [...byId.values()];
+    changed = true;
+  } else {
+    snap.docChanges().forEach(ch => {
+      const id = ch.doc.id;
+      const idx = list.findIndex(x => x.id === id);
+      if (ch.type === 'removed') {
+        known[name].delete(id);
+        if (idx >= 0) { list.splice(idx, 1); changed = true; }
+        return;
+      }
+      const r = ch.doc.data(); r.id = id;
+      const text = stable(r);
+      const before = known[name].get(id);
+      known[name].set(id, text);
+      if (idx < 0) { list.push(r); changed = true; return; }
+      const mine = stable(list[idx]);
+      if (mine === text) return;                                    // eco da nossa própria gravação
+      if (mine !== before && stamp(list[idx]) > stamp(r)) return;   // edição minha ainda não enviada e mais nova: mantém
+      list[idx] = r; changed = true;
+    });
+  }
+
+  if (changed) {
+    list.sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    c.set(list);
+    saveLocal(name);
+  }
+  firstDone[name] = true;
+  return changed;
+}
+
+function onSnap(name) {
+  return snap => {
+    const changed = applyCloud(name, snap);
+    if (firstDone.plans && firstDone.strategic) {
+      if (!ready) {
+        ready = true; window.cloudReady = true;
+        setStatus('☁ Sincronizado', 'ok');
+        renderAll();
+        flush();                                                     // sobe o que só existia neste navegador
+      } else if (changed) {
+        renderAll();
+      }
+    }
+  };
+}
+
+function onErr(e) {
+  console.error('Erro na nuvem', e);
+  setStatus(e && e.code === 'permission-denied' ? 'Nuvem recusou o acesso' : 'Sem conexão com a nuvem', 'err');
+}
+
+function startListening() {
+  stopListening();
+  unsubs = ['plans', 'strategic'].map(n => onSnapshot(collection(db, n), { includeMetadataChanges: false }, onSnap(n), onErr));
+}
+function stopListening() {
+  unsubs.forEach(u => { try { u(); } catch (_) {} });
+  unsubs = []; ready = false; window.cloudReady = false;
+  firstDone.plans = firstDone.strategic = false;
+  known.plans.clear(); known.strategic.clear();
+}
+
+async function flush() {
+  if (!ready) return;
+  if (flushing) { again = true; return; }
+  flushing = true;
+  try {
+    const ops = [];
+    for (const name of Object.keys(COLS)) {
+      const seen = new Set();
+      COLS[name].get().forEach(item => {
+        if (!item || !item.id) return;
+        seen.add(item.id);
+        const text = stable(item);
+        if (known[name].get(item.id) !== text) ops.push({ name, id: item.id, data: JSON.parse(JSON.stringify(item)), text });
+      });
+      known[name].forEach((_, id) => { if (!seen.has(id)) ops.push({ name, id, del: true }); });
+    }
+    if (ops.length) {
+      setStatus('Salvando…', '');
+      for (let i = 0; i < ops.length; i += 400) {
+        const part = ops.slice(i, i + 400);
+        const batch = writeBatch(db);
+        part.forEach(o => { const ref = doc(db, o.name, o.id); o.del ? batch.delete(ref) : batch.set(ref, o.data); });
+        await batch.commit();
+        part.forEach(o => o.del ? known[o.name].delete(o.id) : known[o.name].set(o.id, o.text));
+      }
+      setStatus('☁ Salvo ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), 'ok');
+    }
+  } catch (e) {
+    console.error('Falha ao salvar na nuvem', e);
+    setStatus('Não salvou na nuvem — tentando de novo', 'err');
+    clearTimeout(timer); timer = setTimeout(flush, 5000);
+  } finally {
+    flushing = false;
+    if (again) { again = false; flush(); }
+  }
+}
+
+window.cloudPush = () => { clearTimeout(timer); timer = setTimeout(flush, 400); };
+
+// Avisa se fechar a aba com alteração ainda não enviada.
+window.addEventListener('beforeunload', e => {
+  if (!ready) return;
+  const dirty = Object.keys(COLS).some(n => COLS[n].get().some(x => x && known[n].get(x.id) !== stable(x)));
+  if (dirty) { e.preventDefault(); e.returnValue = ''; }
+});
+window.addEventListener('online', () => { if (ready) flush(); });
+window.addEventListener('offline', () => setStatus('Sem internet — salvo só neste navegador', 'err'));
+
+setStatus('Conectando…', '');
+startListening();
 </script>
 
 </body>
